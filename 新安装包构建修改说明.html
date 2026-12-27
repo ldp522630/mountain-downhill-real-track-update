@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>《山地速降：真实赛道》出新安装包 · 修改说明</title>
+<style>
+:root{--bg:#0b0d10;--card:#14181d;--card2:#1a1f26;--line:#262d36;--txt:#e8edf2;--dim:#9aa7b4;--acc:#ff8a2b;--acc2:#ffc46b;--ok:#3ddc97;--warn:#ffcb47;--bad:#ff5d5d;--code:#0e1216}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#0b0d10,#0d1116 40%,#0b0d10);color:var(--txt);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1200px;margin:0 auto;gap:28px;padding:28px 20px 80px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;padding:16px 12px 60px}.toc{position:static!important;max-height:none!important}}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px}
+.toc h4{margin:0 0 8px;font-size:12px;letter-spacing:.16em;color:var(--dim);font-weight:600}
+.toc a{display:block;padding:6px 8px;border-radius:8px;color:var(--dim);text-decoration:none;font-size:13.5px}
+.toc a:hover{background:#1e242c;color:var(--txt)}
+.toc a.on{background:rgba(255,138,43,.14);color:var(--acc2)}
+header.hero{background:radial-gradient(900px 340px at 15% -10%,rgba(255,138,43,.20),transparent 60%),linear-gradient(135deg,#161b22,#0f1317);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin-bottom:22px}
+header.hero .kicker{font-size:12px;letter-spacing:.22em;color:var(--acc);font-weight:700}
+header.hero h1{margin:8px 0 8px;font-size:27px;line-height:1.3}
+header.hero p{margin:0;color:var(--dim);max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:#1d232b;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;color:#c9d4df}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 18px}
+section h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:10px}
+section h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:9px;background:rgba(255,138,43,.16);color:var(--acc2);font-size:14px;font-weight:700}
+section h3{margin:18px 0 6px;font-size:15.5px;color:#fff}
+section p{margin:8px 0;color:#cfd8e3}
+.muted{color:var(--dim)}
+code.inline{background:#20262e;border:1px solid #2c343e;border-radius:5px;padding:1px 6px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#ffd9a8;word-break:break-all}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1c222a;color:#dfe8f1;font-weight:600}
+tr:nth-child(even) td{background:#151a20}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-must{background:rgba(255,93,93,.15);color:#ff8a8a;border:1px solid rgba(255,93,93,.35)}
+.t-rec{background:rgba(255,203,71,.14);color:#ffd978;border:1px solid rgba(255,203,71,.32)}
+.t-opt{background:rgba(61,220,151,.13);color:#7fe9bb;border:1px solid rgba(61,220,151,.3)}
+.callout{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid;font-size:14px}
+.c-warn{background:rgba(255,203,71,.08);border-color:rgba(255,203,71,.35)}
+.c-bad{background:rgba(255,93,93,.08);border-color:rgba(255,93,93,.38)}
+.c-ok{background:rgba(61,220,151,.07);border-color:rgba(61,220,151,.32)}
+.c-info{background:rgba(96,165,250,.08);border-color:rgba(96,165,250,.32)}
+.callout b{color:#fff}
+.code{position:relative;background:var(--code);border:1px solid #222a33;border-radius:12px;margin:12px 0;overflow:hidden}
+.code .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;background:#121820;border-bottom:1px solid #222a33;font-size:12px;color:var(--dim)}
+.code pre{margin:0;padding:12px 14px;overflow:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d6e2ee;white-space:pre}
+.code .cp{background:#1e2631;color:#c6d3e0;border:1px solid #2f3a47;border-radius:7px;padding:3px 9px;font-size:12px;cursor:pointer}
+.code .cp:hover{background:#28323f;color:#fff}
+.code .cp.done{color:#7fe9bb;border-color:rgba(61,220,151,.5)}
+.k{color:#ff9d5c}.s{color:#9be28b}.c{color:#6f7d8c}.n{color:#7cc7ff}
+ol.steps{padding-left:20px;margin:8px 0}
+ol.steps li{margin:7px 0}
+ul.dots{padding-left:20px;margin:8px 0}
+ul.dots li{margin:5px 0}
+.chk{list-style:none;padding:0;margin:10px 0}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:10px;margin:7px 0;background:#151a20;cursor:pointer}
+.chk li input{margin-top:4px;accent-color:var(--acc);width:16px;height:16px;flex:none}
+.chk li.done{opacity:.55;text-decoration:line-through}
+.chk li.done b{color:#9be28b}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+@media(max-width:720px){.flow{grid-template-columns:1fr 1fr}}
+.flow .step{background:#161c23;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.flow .step b{display:block;color:var(--acc2);font-size:13px;margin-bottom:2px}
+.flow .step span{font-size:12.5px;color:var(--dim)}
+footer{color:var(--dim);font-size:12.5px;text-align:center;padding:10px 0 0}
+.files{display:grid;gap:8px;margin:10px 0}
+.files .f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:#151a20;border:1px solid var(--line);border-radius:10px;padding:9px 12px;align-items:center}
+.files .f code{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:#ffd9a8;word-break:break-all}
+.files .f small{color:var(--dim);display:block;font-size:12px}
+@media(max-width:720px){.files .f{grid-template-columns:1fr}}
+</style>
+<meta name="AIGC" content="{&#34;AIGC&#34;:{&#34;Label&#34;:&#34;1&#34;,&#34;ContentProducer&#34;:&#34;001191340000711771143J00000&#34;,&#34;ProduceID&#34;:&#34;ee5a62fcfcf9b87f6f43706af2a6a62966b0afcb30a5cfe76f4bfaf1a9bcc1c9&#34;,&#34;ReservedCode1&#34;:&#34;&#34;,&#34;ContentPropagator&#34;:&#34;001191340000711771143J00000&#34;,&#34;PropagateID&#34;:&#34;ee5a62fcfcf9b87f6f43706af2a6a62966b0afcb30a5cfe76f4bfaf1a9bcc1c9&#34;,&#34;ReservedCode2&#34;:&#34;&#34;}}"/></head>
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <h4>目录</h4>
+  <a href="#s0">0 · 先看这张总表</a>
+  <a href="#s1">1 · 要准备的工具</a>
+  <a href="#s2">2 · 改版本号（4 处联动）</a>
+  <a href="#s3">3 · 包名 / 应用名 / 图标</a>
+  <a href="#s4">4 · 权限（千万别漏联网）</a>
+  <a href="#s5">5 · 签名 keystore（必须换掉）</a>
+  <a href="#s6">6 · 导出设置逐项</a>
+  <a href="#s7">7 · 线上 update.json 怎么写</a>
+  <a href="#s8">8 · 导出 APK 步骤</a>
+  <a href="#s9">9 · TapTap 原生插件（可选）</a>
+  <a href="#s10">10 · 出包前后自测</a>
+  <a href="#s11">11 · 常见问题排查</a>
+  <a href="#s12">12 · 一页清单</a>
+</nav>
+<main>
+<header class="hero">
+  <div class="kicker">RIDGELINE · BUILD GUIDE</div>
+  <h1>《山地速降：真实赛道》出新安装包<br/>要改哪些地方 · 图文步骤</h1>
+  <p>这份说明对应工程当前版本（Godot 4.7 · Mobile · 包名 <code class="inline">com.ldp.ridgelinedh</code> · 启动更新检测 <code class="inline">local_version_code = 100</code>）。按顺序做完 0～12 节，就能导出一个可以上传 TapTap / 覆盖安装的新 APK，并且让旧包正确弹出更新提示。</p>
+  <div class="meta">
+    <span class="chip">引擎：Godot 4.7-stable</span>
+    <span class="chip">目标：Android / arm64-v8a</span>
+    <span class="chip">导出预设：Android（Gradle 构建）</span>
+    <span class="chip">文档里的密码一律已打码</span>
+  </div>
+</header>
+
+<section id="s0">
+  <h2><span class="num">0</span>先看这张总表：新包到底要改什么</h2>
+  <p>绝大多数「导不出包 / 装了不弹更新 / 提示签名冲突」都出在这 8 个地方。带 <span class="tag t-must">必改</span> 的是每次发版都要动或必须修正的。</p>
+  <table>
+    <thead><tr><th style="width:26%">改什么</th><th style="width:36%">文件 / 位置</th><th>当前值 → 你要改成</th><th style="width:10%">级别</th></tr></thead>
+    <tbody>
+      <tr><td>APK 内部版本号</td><td><code class="inline">export_presets.cfg</code> → <code class="inline">version/code</code></td><td>现在 <code class="inline">1</code> → 每次发版 <b>+1</b>（2、3、4…）</td><td><span class="tag t-must">必改</span></td></tr>
+      <tr><td>APK 显示版本名</td><td><code class="inline">export_presets.cfg</code> → <code class="inline">version/name</code>；<code class="inline">project.godot</code> → <code class="inline">config/version</code></td><td><code class="inline">1.0.0</code> → 例如 <code class="inline">1.1.0</code>（两处保持一致）</td><td><span class="tag t-must">必改</span></td></tr>
+      <tr><td>更新检测的本地版本号</td><td><code class="inline">scripts/update/update_manager.gd</code> → <code class="inline">@export var local_version_code</code></td><td>现在 <code class="inline">100</code>；规则见第 2 节（100 / 110 / 120…）</td><td><span class="tag t-must">必改</span></td></tr>
+      <tr><td>线上更新描述文件</td><td>GitHub Pages：<code class="inline">mountain-downhill-real-track-update/update.json</code></td><td><code class="inline">version_code</code> 必须 <b>大于</b> 本地才会弹窗</td><td><span class="tag t-must">必改</span></td></tr>
+      <tr><td>联网权限</td><td><code class="inline">export_presets.cfg</code> → <code class="inline">permissions/internet</code></td><td>现在是 <code class="inline">false</code>！→ 必须勾上 <b>Internet</b></td><td><span class="tag t-must">必改</span></td></tr>
+      <tr><td>签名 keystore</td><td><code class="inline">export_presets.cfg</code> → <code class="inline">keystore/release*</code></td><td>现在指向沙箱临时文件 <code class="inline">/tmp/hermes-work/android/release.keystore</code>，你电脑上不存在 → 换成自己的正式 keystore</td><td><span class="tag t-must">必改</span></td></tr>
+      <tr><td>包名</td><td><code class="inline">export_presets.cfg</code> → <code class="inline">package/unique_name</code></td><td><code class="inline">com.ldp.ridgelinedh</code>，首次上架后<b>不能再改</b></td><td><span class="tag t-rec">确认</span></td></tr>
+      <tr><td>TapTap 原生插件</td><td><code class="inline">android_plugin/</code></td><td>不接也能出包（JSON 更新照常工作）；要 TapTap 登录/商店内更新才需要</td><td><span class="tag t-opt">可选</span></td></tr>
+    </tbody>
+  </table>
+  <div class="flow">
+    <div class="step"><b>① 改工程版本号</b><span>export_presets + project.godot + update_manager.gd</span></div>
+    <div class="step"><b>② 填好签名与权限</b><span>自己的 keystore、Internet 权限</span></div>
+    <div class="step"><b>③ 导出 APK</b><span>Godot → 项目 → 导出 → Android</span></div>
+    <div class="step"><b>④ 改线上 update.json</b><span>version_code 调大 → 旧包启动就会弹窗</span></div>
+  </div>
+</section>
+
+<section id="s1">
+  <h2><span class="num">1</span>要准备的工具</h2>
+  <table>
+    <thead><tr><th style="width:22%">工具</th><th style="width:24%">版本要求</th><th>作用 / 注意</th></tr></thead>
+    <tbody>
+      <tr><td>Godot 编辑器</td><td><b>4.7-stable</b>（必须 4.7）</td><td>工程用了 4.7 的特性，4.6 / 4.5 打开会报错或渲染不一致。用「标准版（非 .NET）」即可，工程无 C# 脚本。</td></tr>
+      <tr><td>Android 导出模板</td><td>4.7-stable</td><td>编辑器菜单：<b>编辑器 → 管理导出模板 → 下载</b>，版本必须与编辑器一致。</td></tr>
+      <tr><td>Android SDK + Build-Tools</td><td>SDK 34 或以上</td><td>编辑器设置 → 导出 → Android → Android SDK Path 填 SDK 目录。当前预设开了 <code class="inline">use_gradle_build=true</code>，所以 SDK 必装。</td></tr>
+      <tr><td>JDK</td><td><b>17</b></td><td>编辑器设置里 Java SDK Path 指向 JDK 17 根目录（Godot 4.3+ 默认要求 17）。</td></tr>
+      <tr><td>密钥库工具</td><td>JDK 自带 <code class="inline">keytool</code></td><td>用来生成自己的签名文件（第 5 节）。</td></tr>
+      <tr><td>Launching 手机（可选）</td><td>Android 8.0+ / arm64</td><td>验收更新弹窗、黑屏链路、百人赛。</td></tr>
+    </tbody>
+  </table>
+  <div class="callout c-info"><b>工程清单：</b>解压交付包后先删掉 <code class="inline">.godot</code> 文件夹（如果有），再用 Godot「导入」选择 <code class="inline">project.godot</code>。首次导入后右侧会加载默认场景 <code class="inline">scenes/update/UpdateManager.tscn</code>，这是正常的——它就是更新检测首场景。</div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>改版本号：4 处必须联动</h2>
+  <p>游戏里有<b>两条</b>更新通道：① 本工程自带的「GitHub Pages JSON 检测」（启动首场景 <code class="inline">UpdateManager.tscn</code>）；② TapTap 商店包内的 TapSDK 更新（可选插件）。两条互不影响。下面说的是 ①，每次发版都要动。</p>
+  <h3>2.1 版本号怎么编</h3>
+  <table>
+    <thead><tr><th>位置</th><th>字段</th><th>作用</th><th>示例（1.1.0）</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">export_presets.cfg</code></td><td><code class="inline">version/code</code></td><td>Android 系统的 versionCode，整数，每次发版 <b>必须 +1</b>，否则装不上（覆盖安装会被拒）</td><td><code class="inline">2</code></td></tr>
+      <tr><td><code class="inline">export_presets.cfg</code></td><td><code class="inline">version/name</code></td><td>系统设置里看到的版本名，给人看的</td><td><code class="inline">&#34;1.1.0&#34;</code></td></tr>
+      <tr><td><code class="inline">project.godot</code></td><td><code class="inline">config/version</code></td><td>工程版本，建议与上面一致</td><td><code class="inline">&#34;1.1.0&#34;</code></td></tr>
+      <tr><td><code class="inline">scripts/update/update_manager.gd</code></td><td><code class="inline">@export var local_version_code</code></td><td>更新检测用的<b>本地版本号</b>，和线上 JSON 的 <code class="inline">version_code</code> 比大小</td><td><code class="inline">110</code></td></tr>
+    </tbody>
+  </table>
+  <div class="callout c-warn"><b>推荐约定：</b><code class="inline">1.0.0 → 100</code>、<code class="inline">1.1.0 → 110</code>、<code class="inline">1.0.1 → 101</code>（版本名 ×100，主版本 ×100 + 次版本 ×10 + 修订）。代码里默认就是 <code class="inline">100</code>。发版时把<b>新包</b>的 <code class="inline">local_version_code</code> 设为新值，再把线上 JSON 的 <code class="inline">version_code</code> 设为<b>比新包更大</b>的值，或者等你下次要推更新时再把 JSON 调大。</div>
+  <h3>2.2 export_presets.cfg（路径：工程根目录）</h3>
+  <p>用文本编辑器打开，搜 <code class="inline">version/code</code>，改成：</p>
+  <div class="code"><div class="bar"><span>export_presets.cfg · 片段</span><button class="cp">复制</button></div><pre>[preset.0.options]
+...
+version/code=<span class="n">2</span>              <span class="c"># 每次发版 +1（1.0.0 是 1）</span>
+version/name=<span class="s">&#34;1.1.0&#34;</span>       <span class="c"># 显示版本名</span>
+package/unique_name=<span class="s">&#34;com.ldp.ridgelinedh&#34;</span>   <span class="c"># 包名，上架后不要改</span>
+package/name=<span class="s">&#34;山地速降：真实赛道&#34;</span>
+package/signed=<span class="k">true</span></pre></div>
+  <p>同时在 <code class="inline">project.godot</code> 里改（第 15 行附近）：</p>
+  <div class="code"><div class="bar"><span>project.godot</span><button class="cp">复制</button></div><pre>config/version=<span class="s">&#34;1.1.0&#34;</span></pre></div>
+  <h3>2.3 update_manager.gd（脚本 + 场景两处默认值）</h3>
+  <p>脚本里把 <code class="inline">local_version_code</code> 改掉就能生效；但编辑器里场景文件 <code class="inline">scenes/update/UpdateManager.tscn</code> 也会存一份导出值，两者要一致，否则以场景里的为准。</p>
+  <div class="code"><div class="bar"><span>scripts/update/update_manager.gd · 第 7～9 行</span><button class="cp">复制</button></div><pre><span class="k">@export</span> <span class="k">var</span> local_version_code: <span class="k">int</span> = <span class="n">110</span>      <span class="c">## 本地版本号（新包改成 110）</span>
+<span class="k">@export</span> <span class="k">var</span> json_url: <span class="k">String</span> = <span class="s">&#34;https://ldp522630.github.io/mountain-downhill-real-track-update/update.json&#34;</span>
+<span class="k">@export</span> <span class="k">var</span> timeout_sec: <span class="k">float</span> = <span class="n">4.0</span>           <span class="c">## 超时秒数，超时直接进游戏</span></pre></div>
+  <p>如果你习惯在编辑器里改：打开 <code class="inline">scenes/update/UpdateManager.tscn</code>，选中根节点 <b>更新管理器</b>，在检查器里找到 <b>Local Version Code</b> 填新数字，然后保存场景。</p>
+  <div class="callout c-bad"><b>最容易犯的错：</b>新包装上后，线上 JSON 还是 <code class="inline">&#34;version_code&#34;: 100</code>，而新包本地是 <code class="inline">110</code>——这时候<b>已经装的新包不会弹窗</b>（远程 ≤ 本地，正确），但<b>旧包（本地 100）也不会弹</b>，因为 100 不大于 100。要让旧包弹更新，必须把线上 JSON 的 <code class="inline">version_code</code> 改成 <code class="inline">101</code> 或更大（比如直接写 110），并保证「大于旧包本地号」。</div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span>包名 / 应用名 / 图标</h2>
+  <table>
+    <thead><tr><th style="width:24%">项目</th><th style="width:30%">在哪里改</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>包名（唯一标识）</td><td><code class="inline">export_presets.cfg</code> → <code class="inline">package/unique_name</code></td><td>当前是 <code class="inline">com.ldp.ridgelinedh</code>。导出时以这个为准（会覆盖 <code class="inline">project.godot</code> 里的 <code class="inline">com.ldp.realdownhilltrack</code>）。<b>一旦上传到应用商店，永远不能改</b>，否则老用户无法覆盖更新，TapTap 也会当成新应用。</td></tr>
+      <tr><td>project.godot 里的包名</td><td><code class="inline">project.godot</code> → <code class="inline">config/package_name</code></td><td>建议改成和导出一致（<code class="inline">com.ldp.ridgelinedh</code>），避免看两个名字犯迷糊。<span class="tag t-rec">建议</span></td></tr>
+      <tr><td>桌面图标</td><td>工程根目录 <code class="inline">icon.png</code>（192 起，建议 512×512）</td><td>现在是 <code class="inline">config/icon=&#34;res://icon.png&#34;</code>。不用 AI 水印、不带文字。</td></tr>
+      <tr><td>Android 自适应图标（可选）</td><td><code class="inline">export_presets.cfg</code> → <code class="inline">launcher_icons/main_192x192</code> / <code class="inline">adaptive_foreground_432x432</code> / <code class="inline">adaptive_background_432x432</code></td><td>留空 = Godot 用 icon.png 自动生成。想要圆角自适图标：准备 192×192 主图 + 432×432 前景 + 432×432 纯色/渐变背景，填 <code class="inline">res://assets/xxx.png</code>。</td></tr>
+      <tr><td>启动闪屏</td><td><code class="inline">project.godot</code> → <code class="inline">boot_splash/show_image=false</code>、<code class="inline">boot_splash/bg_color=Color(0, 0, 0, 1)</code></td><td>当前已设为「纯黑、不显示图片」，符合「进入游戏到开场动画全程黑屏」的要求，<b>别改回去</b>。</td></tr>
+      <tr><td>横屏</td><td><code class="inline">project.godot</code> → <code class="inline">window/handheld/orientation=&#34;sensor_landscape&#34;</code></td><td>保持横屏。导出预设里 <code class="inline">screen/immersive_mode=true</code> 保持开启（全屏沉浸）。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>权限：千万别漏联网</h2>
+  <p>当前导出预设里联网权限是关着的：</p>
+  <div class="code"><div class="bar"><span>export_presets.cfg · 当前值（问题所在）</span><button class="cp">复制</button></div><pre>permissions/access_network_state=<span class="k">false</span>   <span class="c"># 现在是 false</span>
+permissions/internet=<span class="k">false</span>               <span class="c"># 现在是 false ← 联网检测/登录会静默失败</span>
+permissions/custom_permissions=PackedStringArray()</pre></div>
+  <p>在 Godot 里打开 <b>项目 → 导出 → Android → 权限（Permissions）</b>，勾选下面的项目（或者直接改配置文件）：</p>
+  <div class="code"><div class="bar"><span>export_presets.cfg · 改成这样</span><button class="cp">复制</button></div><pre>permissions/access_network_state=<span class="k">true</span>
+permissions/internet=<span class="k">true</span>
+permissions/custom_permissions=PackedStringArray(<span class="s">&#34;android.permission.ACCESS_WIFI_STATE&#34;</span>, <span class="s">&#34;android.permission.CHANGE_WIFI_MULTICAST_STATE&#34;</span>)</pre></div>
+  <table>
+    <thead><tr><th style="width:30%">权限</th><th style="width:16%">要不要</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">INTERNET</code></td><td><span class="tag t-must">必须</span></td><td>拉线上 <code class="inline">update.json</code>、金币/存档云同步预留、TapTap SDK。</td></tr>
+      <tr><td><code class="inline">ACCESS_NETWORK_STATE</code></td><td><span class="tag t-must">必须</span></td><td>可以判断有没有网络，避免无网时干等超时。</td></tr>
+      <tr><td><code class="inline">ACCESS_WIFI_STATE</code>、<code class="inline">CHANGE_WIFI_MULTICAST_STATE</code></td><td><span class="tag t-rec">联机要</span></td><td>局域网联机走 UDP 广播发现，缺这两个手机搜不到房间。</td></tr>
+      <tr><td><code class="inline">REQUEST_INSTALL_PACKAGES</code> 等安装包权限</td><td><span class="tag t-opt">不要</span></td><td><b>不要申请</b>。更新只做网页跳转（<code class="inline">OS.shell_open</code>），不自动下载/安装 APK，申请反而容易被审核拒。</td></tr>
+      <tr><td>存储 / 相册 / 定位 / 电话</td><td><span class="tag t-opt">不要</span></td><td>本游戏不需要，别乱勾。</td></tr>
+    </tbody>
+  </table>
+  <div class="callout c-warn"><b>不勾会怎样：</b>启动时 HTTP 请求直接返回错误，更新模块按「请求失败 → 跳过检测」逻辑静默进游戏，<b>看起来一切正常，只是永远不弹更新</b>。这类问题最难查，一定先确认这两项是 true。</div>
+  <p class="muted">另外，<code class="inline">android_plugin/AndroidManifest.xml</code> 里已经声明了 <code class="inline">INTERNET / ACCESS_NETWORK_STATE / ACCESS_WIFI_STATE / CHANGE_WIFI_MULTICAST_STATE</code>；但该 manifest 只有在你启用了 TapTap 插件（Gradle 构建并且勾了 Android 插件）时才会并入；普通导出还是以 <code class="inline">export_presets.cfg</code> 的权限勾选为准。</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>签名 keystore：必须换成你自己的</h2>
+  <p>工程里的导出预设现在指向一个<b>临时沙箱文件</b>，路径是 <code class="inline">/tmp/hermes-work/android/release.keystore</code>，你的电脑上不存在，而且里面的口令是沙箱临时口令。不改的话点导出会直接报 keystore 找不到 / 签名失败。</p>
+  <div class="callout c-bad"><b>重要：</b>① 不要把 6 节里见到的临时口令用于正式发布；② <b>keystore 文件和它的密码必须自己备份两份</b>（密码管理器 + 离线 U 盘）——一旦丢失，之后发布的任何更新包都无法覆盖安装老用户，只能换包名重新上架；③ 不要把 keystore 和密码提交到 GitHub（<code class="inline">export_presets.cfg</code> 里含明文口令，最好像下方那样用环境变量或在编辑器里填，不要截图外发）。</div>
+  <h3>5.1 用 keytool 生成正式 keystore（只需做一次）</h3>
+  <div class="code"><div class="bar"><span>终端 · 生成 keystore</span><button class="cp">复制</button></div><pre>keytool -keyalg RSA -genkeypair -alias ridgeline -keyalg RSA -keysize 2048 ^
+  -validity 10000 -keystore ridgeline-release.keystore ^
+  -storepass &lt;你的库口令&gt; -keypass &lt;你的密钥口令&gt; ^
+  -dname &#34;CN=Ldp, OU=RIDGELINE, O=Ldp, L=Beijing, ST=Beijing, C=CN&#34;</pre></div>
+  <p class="muted">macOS / Linux 把 <code class="inline">^</code> 换成 <code class="inline">\</code>。生成后把 <code class="inline">ridgeline-release.keystore</code> 放到工程外的一个安全目录（例如 <code class="inline">D:\keys\ridgeline-release.keystore</code>），不要放进工程目录。</p>
+  <h3>5.2 填进导出预设（两处）</h3>
+  <div class="code"><div class="bar"><span>export_presets.cfg · 替换成你的路径与口令</span><button class="cp">复制</button></div><pre><span class="c"># 原来的 /tmp/hermes-work/... 与临时口令全部替换掉</span>
+keystore/debug=<span class="s">&#34;&#34;</span>
+keystore/debug_user=<span class="s">&#34;&#34;</span>
+keystore/debug_password=<span class="s">&#34;&#34;</span>
+keystore/release=<span class="s">&#34;/绝对路径/ridgeline-release.keystore&#34;</span>
+keystore/release_user=<span class="s">&#34;ridgeline&#34;</span>
+keystore/release_password=<span class="s">&#34;&lt;你的库口令&gt;&#34;</span></pre></div>
+  <p class="muted">也可以用编辑器：<b>项目 → 导出 → Android → Keystore</b>，把 Release / Debug 都选成同一个文件、填 alias 与两个口令（Godot 会帮你写回 export_presets.cfg）。同时在 <b>编辑器 → 编辑器设置 → 导出 → Android</b> 填好 <code class="inline">Android SDK Path</code>、<code class="inline">Java SDK Path</code> 和 <code class="inline">Debug Keystore</code>（可用 <code class="inline">~/.android/debug.keystore</code>，由 Godot 自动生成）。</p>
+  <div class="callout c-info"><b>覆盖安装规则：</b>只有<b>同一个包名 + 同一个签名</b>的新包才能直接盖在旧包上。以后每次发版都必须用同一份 keystore。若你已经用某个 keystore 上架过 TapTap，就必须继续用它；换签名 = 用户必须先卸载重装。</div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>导出设置逐项核对</h2>
+  <p>打开 <b>项目 → 导出</b>，选中预设 <b>Android</b>（已存在，不用新建）。逐项对照：</p>
+  <table>
+    <thead><tr><th style="width:30%">设置项（配置文件里的键）</th><th style="width:18%">当前值</th><th>说明 / 建议</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">export_path</code></td><td><code class="inline">build/山地速降：真实赛道.apk</code></td><td>导出位置。也可以导出前在对话框里换名字，例如 <code class="inline">build/ridgeline-v1.1.0.apk</code>。</td></tr>
+      <tr><td><code class="inline">gradle_build/use_gradle_build</code></td><td><code class="inline">true</code></td><td>要接 TapTap 原生插件就必须开；不接插件且装好了 SDK/JDK 也可以保持开着。若报 Gradle 下载失败/网络错误，可先关掉它试导一次「普通 APK」定位问题。</td></tr>
+      <tr><td><code class="inline">gradle_build/export_format</code></td><td><code class="inline">0</code></td><td><code class="inline">0 = APK</code>，<code class="inline">1 = AAB</code>。TapTap 直接收 APK，保持 0。</td></tr>
+      <tr><td><code class="inline">architectures/arm64-v8a</code></td><td><code class="inline">true</code></td><td>只带 64 位，手机主流。想兼容老 32 位机可把 <code class="inline">armeabi-v7a</code> 也开（包会变大 30～40 MB）。</td></tr>
+      <tr><td><code class="inline">package/signed</code></td><td><code class="inline">true</code></td><td>保持 true；会使用第 5 节的 release keystore。</td></tr>
+      <tr><td><code class="inline">screen/immersive_mode</code></td><td><code class="inline">true</code></td><td>全屏沉浸，保持。</td></tr>
+      <tr><td><code class="inline">package/show_in_app_library</code></td><td><code class="inline">true</code></td><td>保持；<code class="inline">show_as_launcher_app=false</code> 不用改。</td></tr>
+      <tr><td><code class="inline">user_data_backup/allow</code></td><td><code class="inline">false</code></td><td>不参与系统云备份；想保留可改 true，但不影响玩。</td></tr>
+      <tr><td><code class="inline">gradle_build/min_sdk</code> / <code class="inline">target_sdk</code></td><td>空</td><td>空 = 用 Godot 4.7 默认（min 24 / target 35 左右）。TapTap 有最低 target 要求时按后台提示填数字，例如 <code class="inline">34</code>。</td></tr>
+      <tr><td><code class="inline">exclude_filter</code></td><td>空</td><td><span class="tag t-rec">建议</span> 填 <code class="inline">tests/*, tools/*, android_plugin/*</code>，把自测脚本和生成脚本排除出包，包体更小、也避免把测试代码带进商店。</td></tr>
+      <tr><td><code class="inline">gradle_build/compress_native_libraries</code></td><td><code class="inline">false</code></td><td>保持 false（启动更快）。</td></tr>
+    </tbody>
+  </table>
+  <div class="callout c-info"><b>导出模板版本报错「Template not found」：</b>说明 4.7 导出模板没装或版本不匹配，去 <b>编辑器 → 管理导出模板 → 下载</b> 装与编辑器完全同版本的模板（别用 4.6 的模板）。</div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">7</span>线上 update.json 怎么写 / 什么时候改</h2>
+  <p>文件地址固定在 <code class="inline">https://ldp522630.github.io/mountain-downhill-real-track-update/update.json</code>（改地址的话，<code class="inline">update_manager.gd</code> 的 <code class="inline">json_url</code> 与场景里的导出值也要一起改）。当前内容：</p>
+  <div class="code"><div class="bar"><span>update.json · 当前线上内容</span><button class="cp">复制</button></div><pre>{
+  <span class="s">&#34;version_code&#34;</span>: <span class="n">100</span>,
+  <span class="s">&#34;version_name&#34;</span>: <span class="s">&#34;1.0.0&#34;</span>,
+  <span class="s">&#34;update_msg&#34;</span>: <span class="s">&#34;新版本已上线，请前往TapTap更新游戏&#34;</span>,
+  <span class="s">&#34;force_update&#34;</span>: <span class="k">false</span>,
+  <span class="s">&#34;download_url&#34;</span>: <span class="s">&#34;https://tap.cn/lbrK3LbBw&#34;</span>
+}</pre></div>
+  <table>
+    <thead><tr><th style="width:18%">字段</th><th style="width:14%">类型</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">version_code</code></td><td>整数</td><td>与包里 <code class="inline">local_version_code</code> 比较：<b>只有远程 &gt; 本地才弹窗</b>；相等或更小 = 不弹。网络超时 / 请求失败 / JSON 解析出错 = 直接跳过进游戏。</td></tr>
+      <tr><td><code class="inline">version_name</code></td><td>字符串</td><td>弹窗标题里显示的版本号（如「发现新版本 1.1.0」）。</td></tr>
+      <tr><td><code class="inline">update_msg</code></td><td>字符串</td><td>弹窗正文。换行用 <code class="inline">\n</code>。</td></tr>
+      <tr><td><code class="inline">force_update</code></td><td>bool</td><td><code class="inline">true</code> = 隐藏【稍后再说】，只有【去更新】；<code class="inline">false</code> = 两个按钮都在。</td></tr>
+      <tr><td><code class="inline">download_url</code></td><td>字符串</td><td>点【去更新】用 <code class="inline">OS.shell_open</code> 打开的地址，固定 <code class="inline">https://tap.cn/lbrK3LbBw</code>（TapTap 游戏主页）。留空/缺失时脚本会用兜底地址，推荐始终写明。</td></tr>
+    </tbody>
+  </table>
+  <h3>发版时的三种写法</h3>
+  <table>
+    <thead><tr><th style="width:24%">场景</th><th>线上 JSON 怎么写</th><th>效果</th></tr></thead>
+    <tbody>
+      <tr><td>刚发新包 1.1.0，想<b>提醒旧包</b>升级</td><td><code class="inline">&#34;version_code&#34;: 110</code>（&gt; 旧包 100）</td><td>旧包（100）启动弹窗；新包（110）不弹（110 不大于 110）✅</td></tr>
+      <tr><td>刚发新包，<b>暂时不想打扰</b>旧用户</td><td>先不动，仍写 <code class="inline">100</code>；以后想推时改成 <code class="inline">110</code></td><td>旧包不弹；新包也不弹。</td></tr>
+      <tr><td>发现严重 bug，<b>强制</b>所有人升级</td><td><code class="inline">&#34;version_code&#34;: 110</code>、<code class="inline">&#34;force_update&#34;: true</code></td><td>旧包弹不可跳过弹窗；新包不弹。</td></tr>
+    </tbody>
+  </table>
+  <div class="callout c-warn"><b>改完 GitHub Pages 要等 1～2 分钟</b>才会生效（CDN 缓存）。验证方法：手机浏览器直接打开 JSON 地址，看 <code class="inline">version_code</code> 是不是新值；脚本请求时带了 <code class="inline">Cache-Control: no-cache</code>，一般不会被手机缓存卡住。</div>
+  <div class="callout c-bad"><b>别犯这个错：</b>把 <code class="inline">version_code</code> 写成新包的版本号（110），然后去改 <b>新包</b>的 <code class="inline">local_version_code</code> 成 110 —— 这没问题；但如果你把线上写成 <code class="inline">&#34;version_code&#34;: 110</code> 而新包本地还是 100，那新包自己每次启动都会弹「去更新」——因为 110 &gt; 100。</div>
+</section>
+
+<section id="s8">
+  <h2><span class="num">8</span>导出 APK：一步一步</h2>
+  <ol class="steps">
+    <li><b>打开工程：</b>Godot 4.7 → 导入 → 选择 <code class="inline">project.godot</code>。等首次索引完成。</li>
+    <li><b>改好第 2～6 节</b>的版本号、权限、keystore、包名。</li>
+    <li><b>检查：项目 → 导出</b>，左侧选中 <b>Android</b>；右侧底部如果出现红色提示（缺 SDK / 缺模板 / keystore 无效），先按提示修掉。</li>
+    <li><b>点「导出项目…」</b>，选择保存路径 <code class="inline">build/ridgeline-v1.1.0.apk</code>（首次会自动创建 build 目录）。</li>
+    <li><b>等 Gradle 构建</b>（第一次 3～10 分钟，要下载依赖；后续 1～2 分钟）。成功后在输出面板看到 <code class="inline">Export complete</code> 或导出对话框显示完成。</li>
+    <li><b>把 APK 传到手机</b>（数据线 / 微信文件传输助手 / 局域网），点击安装（允许「安装未知来源应用」）。</li>
+    <li><b>上传 TapTap：</b>在 TapTap 开发者后台 → 你的应用 → 版本管理 → 上传 APK，填写更新说明。包名必须和商店现有包一致（<code class="inline">com.ldp.ridgelinedh</code>）。</li>
+  </ol>
+  <h3>命令行导出（不想开界面时）</h3>
+  <div class="code"><div class="bar"><span>终端 · 命令行导出</span><button class="cp">复制</button></div><pre><span class="c"># 语法：godot --headless --path 工程目录 --export-release &#34;预设名&#34; 输出文件</span>
+godot --headless --path . --export-release <span class="s">&#34;Android&#34;</span> build/ridgeline-v1.1.0.apk</pre></div>
+  <p class="muted">预设名就是 export_presets.cfg 里 <code class="inline">[preset.0] name=&#34;Android&#34;</code> 的值。命令行同样要求 SDK/JDK/keystore 配好。</p>
+  <h3>导出前建议先跑一遍自测（几秒～3 分钟）</h3>
+  <div class="code"><div class="bar"><span>终端 · 导入检查 + 全量自测</span><button class="cp">复制</button></div><pre>godot --headless --path . --import
+godot --headless --path . -- --selftest      <span class="c"># 结尾应输出 SELFTEST DONE | fails=0</span></pre></div>
+  <p class="muted">工程自带 <code class="inline">tests/selftest.gd</code>（几百条断言：更新模块、商店图片唯一性、装备色号、百人赛车手、卡片动效、黑屏背景等）。自测失败就不要发版。想跳过启动联网检测直接进游戏调试，可加参数 <code class="inline">-- --skip-update</code>。</p>
+</section>
+
+<section id="s9">
+  <h2><span class="num">9</span>TapTap 原生插件（可选，不接也能发版）</h2>
+  <p>工程里 <code class="inline">android_plugin/</code> 是 TapTap SDK 的原生壳（Client ID <code class="inline">bgw5kqmjxo5ybrmuhc</code>，TapSDK 4.11.3），目前<b>只是模板，没有编译验证过</b>。</p>
+  <table>
+    <thead><tr><th style="width:26%">不做插件</th><th>做插件</th></tr></thead>
+    <tbody>
+      <tr><td>· GitHub JSON 更新弹窗 ✅ 正常<br/>· 游戏全部玩法、商店、联机 ✅ 正常<br/>· TapTap 登录按钮会提示「需在 Android 版 TapTap 商店包中运行」</td><td>· TapTap 登录、商店内强制更新可用<br/>· 需要 Godot Android 插件工程 + Gradle 网络 + 在导出预设 → Plugins 里勾选插件<br/>· 按 <code class="inline">android_plugin/README.md</code> 的 4 步做，maven 仓库 <code class="inline">https://tapsdk-files.tapimg.com/android/maven</code></td></tr>
+    </tbody>
+  </table>
+  <div class="callout c-info">建议顺序：<b>先不接插件，把包导出来、装机跑通 JSON 更新链路</b>；等商店能上架了，再单独做 TapTap 插件的接入，避免两件事的报错混在一起。</div>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>出包前后自测 / 验收清单</h2>
+  <h3>10.1 电脑上（无头）</h3>
+  <div class="code"><div class="bar"><span>验收命令</span><button class="cp">复制</button></div><pre>godot --headless --path . --import 2&gt;&amp;1 | grep -E <span class="s">&#34;ERROR|Parse Error&#34;</span>   <span class="c"># 应无输出</span>
+godot --headless --path . -- --selftest 2&gt;&amp;1 | tail -3             <span class="c"># 应看到 SELFTEST DONE | fails=0</span></pre></div>
+  <h3>10.2 手机上（装 APK 后）</h3>
+  <ul class="chk" id="chk">
+    <li><input type="checkbox"/><span><b>黑屏链路</b>：点图标 → 纯黑启动屏 → 纯黑 Logo 动画 → 黑底加载 → 开场动画；全程不出现灰绿/彩色底。</span></li>
+    <li><input type="checkbox"/><span><b>更新弹窗（关键）</b>：先把线上 JSON 改成 <code class="inline">version_code</code> 比当前包大（如 999）+ <code class="inline">force_update=false</code>，启动 → 纯黑背景 + 居中弹窗，有【去更新】【稍后再说】；点【稍后再说】正常进游戏。</span></li>
+    <li><input type="checkbox"/><span><b>强制更新</b>：再改 <code class="inline">force_update=true</code>，启动 → 只有【去更新】，没有【稍后再说】。</span></li>
+    <li><input type="checkbox"/><span><b>去更新跳转</b>：点【去更新】→ 浏览器 / TapTap 打开 <code class="inline">https://tap.cn/lbrK3LbBw</code> 游戏主页（不下载 APK、不触发安装）。</span></li>
+    <li><input type="checkbox"/><span><b>断网 / 飞行模式</b>：启动后最多等 4 秒（超时）直接进游戏，不卡死在启动页。</span></li>
+    <li><input type="checkbox"/><span><b>版本一致不弹</b>：把 JSON 改回与当前包本地版本号相同 → 启动不弹窗。</span></li>
+    <li><input type="checkbox"/><span><b>存档与外观</b>：旧包存档能沿用；商店买的装备（头盔/骑行服/轮组/护具）进游戏颜色跟图片一样；个人主页预览窗口够大、头像能显示。</span></li>
+    <li><input type="checkbox"/><span><b>百人赛</b>：自己和 99 个 AI 的车上都有人；第三人称能看到自己车手；不卡顿。</span></li>
+    <li><input type="checkbox"/><span><b>兑换码</b>：<code class="inline">ldp522630</code>（可重复 +1 亿）、<code class="inline">ldp20070608</code>（100 万一次）、<code class="inline">芊芊龍</code>（全解锁 + 百人赛免报名费）。</span></li>
+    <li><input type="checkbox"/><span><b>覆盖安装</b>：在装有旧包的手机上直接装新包能成功（同包名同签名）；系统设置里版本号已变。</span></li>
+  </ul>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>常见问题排查表</h2>
+  <table>
+    <thead><tr><th style="width:30%">现象</th><th>原因</th><th style="width:34%">解决</th></tr></thead>
+    <tbody>
+      <tr><td>导出按钮灰 / 提示缺模板</td><td>没装 4.7 导出模板，或装了别的版本</td><td>编辑器 → 管理导出模板 → 下载 4.7-stable；重启编辑器。</td></tr>
+      <tr><td>报错 keystore 不存在 / 签名失败</td><td>预设里还是沙箱临时路径</td><td>按第 5 节生成自己的 keystore 并填绝对路径与口令。</td></tr>
+      <tr><td>Gradle 构建失败（下载超时 / 依赖拉不到）</td><td>首次构建要联网拉 Gradle 与 Android 依赖；或 SDK/JDK 路径没填</td><td>检查 编辑器设置 → 导出 → Android 的 SDK 与 JDK 17 路径；换网络重试；先临时把 <code class="inline">use_gradle_build</code> 关掉验证工程本身能导出。</td></tr>
+      <tr><td>装上新包后弹窗从不出现</td><td>① <code class="inline">INTERNET</code> 权限没勾；② 线上 <code class="inline">version_code</code> 没大于本地；③ JSON 格式错了（多逗号）；④ JSON 还没刷到 CDN</td><td>先手机浏览器打开 JSON 地址确认内容；再确认 <code class="inline">local_version_code</code> 与权限；把 JSON 用 JSON 校验器过一遍。</td></tr>
+      <tr><td>新包自己每次都弹更新</td><td>线上 <code class="inline">version_code</code> 大于新包本地号</td><td>让新包 <code class="inline">local_version_code</code> ≥ 线上 <code class="inline">version_code</code>（推荐两边相等），或把线上改回等于新包号。</td></tr>
+      <tr><td>点【去更新】没反应</td><td>手机没有浏览器/TapTap；或 <code class="inline">download_url</code> 为空且兜底地址被改</td><td>JSON 里写明 <code class="inline">download_url</code>；确认 <code class="inline">FALLBACK_URL</code> 没动。</td></tr>
+      <tr><td>安装时提示「签名不一致 / 无法安装」</td><td>新包签名和手机上旧包不同（换了 keystore）</td><td>必须用上架时的同一份 keystore 重新导出；测试机可先卸载旧包。</td></tr>
+      <tr><td>覆盖安装提示「版本号更低」</td><td><code class="inline">version/code</code> 没加 1</td><td>递增 <code class="inline">version/code</code> 再导出。</td></tr>
+      <tr><td>TapTap 登录一直提示需在商店包运行</td><td>没接原生插件，或导出预设没用 Gradle/没勾插件</td><td>见第 9 节；不接插件时这是正常提示，不影响上架与更新。</td></tr>
+      <tr><td>启动出现浅灰/绿色背景一闪</td><td>项目设置被改了 <code class="inline">default_clear_color</code> / <code class="inline">boot_splash</code></td><td>保持 <code class="inline">default_clear_color=Color(0,0,0,1)</code>、<code class="inline">boot_splash/bg_color=Color(0,0,0,1)</code>、<code class="inline">boot_splash/show_image=false</code>。</td></tr>
+      <tr><td>包体很大（80 MB+）</td><td>all_resources 把 tests/tools/大图都打进去了</td><td>在导出预设 <code class="inline">exclude_filter</code> 填 <code class="inline">tests/*, tools/*, android_plugin/*</code>；仍大就检查 assets 目录是否多了冗余大图。</td></tr>
+      <tr><td>商店审核提到隐私政策</td><td>首次启动有隐私同意页</td><td>确认隐私政策链接可打开：<code class="inline">https://ldp522630.github.io/mtb-dh-real-track-privacy/#zh</code>，且拒绝后不会进入游戏。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s12">
+  <h2><span class="num">12</span>一页清单（发版前照着打勾）</h2>
+  <ol class="chk" id="chk2">
+    <li><input type="checkbox"/><span>Godot <b>4.7-stable</b> 打开工程，<code class="inline">.godot</code> 已删后重新导入，无红色报错。</span></li>
+    <li><input type="checkbox"/><span><code class="inline">export_presets.cfg</code>：<code class="inline">version/code</code> 已 +1；<code class="inline">version/name</code> 与 <code class="inline">project.godot</code> 的 <code class="inline">config/version</code> 一致。</span></li>
+    <li><input type="checkbox"/><span><code class="inline">update_manager.gd</code>（及场景导出值）的 <code class="inline">local_version_code</code> 已改新值。</span></li>
+    <li><input type="checkbox"/><span><code class="inline">permissions/internet=true</code>、<code class="inline">permissions/access_network_state=true</code>；联机权限已加；没申请安装包权限。</span></li>
+    <li><input type="checkbox"/><span>自己的 keystore 已生成并备份两份；预设里 release/debug keystore 路径与口令已替换；不再有 <code class="inline">/tmp/hermes-work</code> 路径。</span></li>
+    <li><input type="checkbox"/><span>包名仍是 <code class="inline">com.ldp.ridgelinedh</code>（除非是首次上架并且你想换）；应用名、图标正确。</span></li>
+    <li><input type="checkbox"/><span><code class="inline">default_clear_color</code> / <code class="inline">boot_splash</code> 是纯黑且不显示闪屏图。</span></li>
+    <li><input type="checkbox"/><span><code class="inline">--import</code> 无报错、<code class="inline">-- --selftest</code> 输出 <code class="inline">fails=0</code>。</span></li>
+    <li><input type="checkbox"/><span>导出成功，手机安装成功；按 10.2 清单逐项验过（尤其更新弹窗两种情况）。</span></li>
+    <li><input type="checkbox"/><span>线上 <code class="inline">update.json</code> 已按第 7 节更新，手机浏览器能直接打开看到新 <code class="inline">version_code</code>。</span></li>
+    <li><input type="checkbox"/><span>APK 已上传 TapTap 后台，更新说明写清楚；旧包启动时确实弹出了更新提示。</span></li>
+  </ol>
+</section>
+
+<footer>RIDGELINE: Real Tracks · 出新安装包修改说明 · 本文件为单文件离线 HTML，直接双击用浏览器打开即可阅读</footer>
+</main>
+</div>
+<script>
+(function(){
+  // 复制按钮
+  document.querySelectorAll('.cp').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = btn.closest('.code').querySelector('pre');
+      var txt = pre.innerText;
+      var done = function(){ btn.textContent='已复制'; btn.classList.add('done'); setTimeout(function(){ btn.textContent='复制'; btn.classList.remove('done'); }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+  // 清单勾选
+  document.querySelectorAll('.chk li').forEach(function(li){
+    var box = li.querySelector('input');
+    if(!box) return;
+    li.addEventListener('click', function(e){
+      if(e.target !== box){ box.checked = !box.checked; }
+      li.classList.toggle('done', box.checked);
+    });
+  });
+  // 目录高亮
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 120, idx = 0;
+    secs.forEach(function(s, i){ if(s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+<p id="aigc-visible-label" data-aigc-label="v1" role="note" style="display:block!important;visibility:visible!important;opacity:1!important;position:static!important;color:#808080!important;background:transparent!important;border:0!important;font:10px/1.3 sans-serif!important;text-align:right!important;padding:0!important;margin:4px 0 0!important;height:auto!important;max-height:none!important;overflow:visible!important;">AI生成</p></body></html>
