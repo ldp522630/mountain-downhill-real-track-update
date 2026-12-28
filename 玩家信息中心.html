@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>山地速降：真实赛道 · 玩家信息中心</title>
+<style>
+:root{
+  --bg:#080b09; --bg2:#0f1511; --card:rgba(16,23,18,.86); --line:rgba(255,138,42,.22);
+  --cream:#f4efe3; --muted:#9aa79b; --accent:#ff8a2a; --accent2:#59e0ff; --green:#4fe08a; --red:#ff5a4f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(1100px 600px at 12% -10%, rgba(255,138,42,.16), transparent 60%),
+    radial-gradient(900px 520px at 92% 0%, rgba(89,224,255,.10), transparent 60%),
+    linear-gradient(180deg,var(--bg),#050705 70%);
+  color:var(--cream); min-height:100vh; padding-bottom:40px;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header{padding:26px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,#ff8a2a,#c8470c);display:grid;place-items:center;font-weight:900;font-size:22px;color:#160a03;box-shadow:0 6px 22px rgba(255,138,42,.35)}
+.brand h1{font-size:24px;letter-spacing:1px}
+.brand small{display:block;color:var(--muted);font-weight:400;font-size:12px;letter-spacing:2px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,138,42,.08);font-size:13px;color:#ffd9b3}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.dot.off{background:var(--red);box-shadow:0 0 10px var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid rgba(255,255,255,.06);border-top:2px solid var(--accent);border-radius:14px;padding:14px 16px}
+.stat .k{font-size:12px;color:var(--muted);letter-spacing:1px}
+.stat .v{font-size:32px;font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat.blue{border-top-color:var(--accent2)} .stat.green{border-top-color:var(--green)}
+.stat .sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h2{font-size:17px;letter-spacing:1px;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:18px;background:var(--accent);border-radius:2px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px}
+.newlist{display:flex;flex-direction:column;gap:10px}
+.newrow{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:rgba(255,138,42,.07);border:1px solid rgba(255,138,42,.25)}
+.newrow .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#170b03;background:linear-gradient(145deg,#ffb060,#ff7a1a);flex:none}
+.newrow .nm{font-weight:800;font-size:16px}
+.newrow .meta{font-size:12px;color:var(--muted)}
+.newrow .tag{margin-left:auto;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--green);color:#04180c;white-space:nowrap}
+.newrow.old{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.07)}
+.newrow.old .tag{background:rgba(255,255,255,.12);color:#cfd8cf}
+.empty{color:var(--muted);font-size:14px;padding:14px 4px;line-height:1.7}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px}
+input[type=text],input[type=search]{background:#0a0f0b;border:1px solid rgba(255,255,255,.12);color:var(--cream);padding:10px 13px;border-radius:10px;font-size:14px;min-width:200px;outline:none}
+input[type=text]:focus,input[type=search]:focus{border-color:var(--accent)}
+button,.btn{background:linear-gradient(145deg,#ff9a3d,#e06a12);color:#1a0c02;border:none;font-weight:800;padding:10px 15px;border-radius:10px;cursor:pointer;font-size:14px}
+button.ghost,.btn.ghost{background:rgba(255,255,255,.07);color:var(--cream);border:1px solid rgba(255,255,255,.12)}
+button:hover{filter:brightness(1.08)} button:active{transform:translateY(1px)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1px;cursor:pointer;user-select:none;white-space:nowrap}
+td.nm{font-weight:800}
+td.time{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--green);color:#04180c;margin-left:8px}
+.badge.blue{background:var(--accent2);color:#03222b}
+.tblwrap{overflow:auto;max-height:460px;border-radius:12px}
+.ginfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gitem{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px}
+.gitem .k{font-size:12px;color:var(--muted)} .gitem .v{font-weight:800;font-size:16px;margin-top:3px}
+footer{margin-top:24px;color:var(--muted);font-size:12.5px;line-height:1.9;border-top:1px solid rgba(255,255,255,.07);padding-top:14px}
+footer a{color:var(--accent2);text-decoration:none}
+.note{font-size:12.5px;color:var(--muted);line-height:1.8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#122016;border:1px solid var(--line);color:var(--cream);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;font-size:14px;z-index:99}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<meta name="AIGC" content="{&#34;AIGC&#34;:{&#34;Label&#34;:&#34;1&#34;,&#34;ContentProducer&#34;:&#34;001191340000711771143J00000&#34;,&#34;ProduceID&#34;:&#34;616f9244cf3df5de32dca9687c69f702d3bcfd77269d80e4eb0c57c9205f07f2&#34;,&#34;ReservedCode1&#34;:&#34;&#34;,&#34;ContentPropagator&#34;:&#34;001191340000711771143J00000&#34;,&#34;PropagateID&#34;:&#34;616f9244cf3df5de32dca9687c69f702d3bcfd77269d80e4eb0c57c9205f07f2&#34;,&#34;ReservedCode2&#34;:&#34;&#34;}}"/></head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">R</div>
+      <div><h1>山地速降 · 玩家信息中心</h1><small>RIDGELINE DH · PLAYER CENTER</small></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="pill"><span class="dot" id="dot"></span><span id="netTxt">正在连接玩家数据…</span></span>
+      <button class="ghost" id="btnRefresh">立即刷新</button>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="k">总玩家数（本页记录）</div><div class="v" id="stTotal">0</div><div class="sub">历史累计（本机浏览器保存）</div></div>
+    <div class="stat green"><div class="k">今日新增玩家</div><div class="v" id="stToday">0</div><div class="sub" id="stTodaySub">—</div></div>
+    <div class="stat blue"><div class="k">本次打开检测到的新玩家</div><div class="v" id="stNew">0</div><div class="sub">实时从游戏端收到</div></div>
+    <div class="stat"><div class="k">最新进入玩家</div><div class="v" id="stLast" style="font-size:22px">—</div><div class="sub" id="stLastTime">—</div></div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h2>新玩家进入游戏</h2>
+      <div class="card"><div class="newlist" id="newList"></div></div>
+    </div>
+    <div>
+      <h2>游戏信息</h2>
+      <div class="card"><div class="ginfo">
+        <div class="gitem"><div class="k">当前版本</div><div class="v">v10.10</div></div>
+        <div class="gitem"><div class="k">真实赛道</div><div class="v">40 条 + 百人场 + 无尽</div></div>
+        <div class="gitem"><div class="k">战车 / 装备</div><div class="v">200 台 / 800 件</div></div>
+        <div class="gitem"><div class="k">百人同场</div><div class="v">100 位车手</div></div>
+        <div class="gitem"><div class="k">画质档位</div><div class="v">流畅 / 标准 / 高清 / 超高清</div></div>
+        <div class="gitem"><div class="k">平台</div><div class="v">Android · PC</div></div>
+      </div>
+      <p class="note" style="margin-top:10px">玩家打开游戏后会先被要求输入车手姓名，姓名会显示在游戏主界面，并实时上报到本页「新玩家进入游戏」。数据通道：<b>ntfy.sh</b> 公共频道（跨互联网，无需局域网）。</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>全部玩家</h2>
+  <div class="card">
+    <div class="tools">
+      <input type="search" id="q" placeholder="搜索玩家姓名…"/>
+      <button class="ghost" id="btnExport">导出 JSON</button>
+      <button class="ghost" id="btnImport">导入 JSON</button>
+      <input type="file" id="fileIn" accept="application/json" style="display:none"/>
+      <button class="ghost" id="btnClear">清空本机记录</button>
+      <label class="note" style="margin-left:auto;display:flex;align-items:center;gap:6px"><input type="checkbox" id="autoRef" checked=""/> 自动刷新（10 秒）</label>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr>
+          <th data-k="ts">#</th><th data-k="name">玩家姓名</th><th data-k="platform">平台</th><th data-k="ver">版本</th><th data-k="ts">进入时间</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="tblEmpty">还没有玩家数据。玩家在游戏里输入姓名后，这里会自动出现。</div>
+  </div>
+
+  <footer>
+    数据只包含玩家在游戏里输入的<b>车手姓名</b>、进入时间、游戏版本、设备系统类型（如 Android），不包含任何其它个人信息。<br/>
+    隐私政策：<a href="https://ldp522630.github.io/mtb-dh-real-track-privacy/#zh" target="_blank" rel="noopener">https://ldp522630.github.io/mtb-dh-real-track-privacy/#zh</a><br/>
+    说明：本页为纯静态 HTML，可直接放到 GitHub Pages / 任意静态托管；在线数据来自公共消息通道 ntfy.sh（缓存约 12 小时），本页会把看过的玩家保存到当前浏览器 localStorage，长期记录请定期点「导出 JSON」备份。
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  const TOPIC = "ridge_dh_players_ldp522630_7f3a9c";
+  const FEED = "https://ntfy.sh/" + TOPIC + "/json?poll=1&since=12h";
+  const LS_KEY = "ridge_players_v1";
+  const MAX_MSG = 120;
+  let store = { players: {} };       // uid -> {uid,name,platform,ver,ts,first_seen,last_seen}
+  let sessionNew = new Set();        // 本次打开新发现
+  let sortKey = "ts", sortAsc = false;
+  let timer = null, busy = false;
+
+  const $ = (id) => document.getElementById(id);
+  const toast = (msg) => { const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2200); };
+
+  function loadStore(){
+    try{ const raw = localStorage.getItem(LS_KEY); if(raw){ const o = JSON.parse(raw); if(o && o.players) store = o; } }catch(e){}
+  }
+  function saveStore(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){} }
+  function fmtTime(ts){
+    if(!ts) return "—";
+    const d = new Date(ts*1000);
+    const p = (n)=>String(n).padStart(2,"0");
+    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+  }
+  function startOfToday(){ const d=new Date(); d.setHours(0,0,0,0); return Math.floor(d.getTime()/1000); }
+  function colorOf(name){
+    const cols=["#ff9a3d","#59e0ff","#4fe08a","#ffd166","#ff6f91","#b388ff","#7ee787","#f78c6c"];
+    let h=0; for(let i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))>>>0;
+    return cols[h%cols.length];
+  }
+
+  function ingest(msg){
+    if(!msg || msg.event !== "message" || !msg.message) return;
+    let p;
+    try{ p = JSON.parse(msg.message); }catch(e){ return; }
+    if(!p || p.event !== "join" || !p.name) return;
+    const uid = String(p.uid || p.name);
+    const ts = Number(p.ts || msg.time || Math.floor(Date.now()/1000));
+    const now = Math.floor(Date.now()/1000);
+    const rec = store.players[uid];
+    if(!rec){
+      store.players[uid] = { uid, name:String(p.name).slice(0,14), platform:String(p.platform||"—"), ver:String(p.ver||"—"), ts, first_seen: now, last_seen: ts };
+      sessionNew.add(uid);
+    } else {
+      rec.name = String(p.name).slice(0,14) || rec.name;
+      rec.platform = String(p.platform||rec.platform);
+      rec.ver = String(p.ver||rec.ver);
+      rec.ts = Math.max(Number(rec.ts||0), ts);
+      rec.last_seen = Math.max(Number(rec.last_seen||0), ts);
+    }
+  }
+
+  function render(){
+    const list = Object.values(store.players);
+    const today0 = startOfToday();
+    const today = list.filter(p => Number(p.ts) >= today0).length;
+    $("stTotal").textContent = list.length;
+    $("stToday").textContent = today;
+    $("stTodaySub").textContent = "从今日 00:00 起进入的玩家";
+    $("stNew").textContent = sessionNew.size;
+    const sorted = list.slice().sort((a,b)=> Number(b.ts||0)-Number(a.ts||0));
+    if(sorted.length){
+      $("stLast").textContent = sorted[0].name;
+      $("stLastTime").textContent = fmtTime(sorted[0].ts) + " · " + sorted[0].platform + " · v" + sorted[0].ver;
+    } else {
+      $("stLast").textContent = "—"; $("stLastTime").textContent = "等待新玩家…";
+    }
+
+    // 新玩家列表：本次打开新发现优先 + 最近 24 小时
+    const nl = $("newList");
+    nl.innerHTML = "";
+    const recent = sorted.filter(p => sessionNew.has(p.uid) || Number(p.ts) >= Math.floor(Date.now()/1000) - 86400).slice(0,8);
+    if(!recent.length){
+      nl.innerHTML = '<div class="empty">暂时还没有新玩家进入。<br>让玩家打开游戏并输入姓名，本页 10 秒内会自动刷新出现（也可以点右上角「立即刷新」）。</div>';
+    } else {
+      recent.forEach(p => {
+        const isNew = sessionNew.has(p.uid);
+        const row = document.createElement("div");
+        row.className = "newrow" + (isNew ? "" : " old");
+        row.innerHTML = '<div class="av" style="background:'+colorOf(p.name)+'">'+escapeHtml(p.name.slice(0,1))+'</div>'+
+          '<div><div class="nm">'+escapeHtml(p.name)+'</div><div class="meta">'+fmtTime(p.ts)+' · '+escapeHtml(p.platform)+' · v'+escapeHtml(p.ver)+'</div></div>'+
+          '<div class="tag">'+(isNew?'新玩家':'最近')+'</div>';
+        nl.appendChild(row);
+      });
+    }
+
+    // 表格
+    const q = ($("q").value || "").trim().toLowerCase();
+    let rows = list.filter(p => !q || p.name.toLowerCase().includes(q));
+    rows.sort((a,b)=>{
+      let va = a[sortKey], vb = b[sortKey];
+      if(sortKey === "ts"){ va = Number(va||0); vb = Number(vb||0); }
+      else { va = String(va||""); vb = String(vb||""); }
+      if(va < vb) return sortAsc ? -1 : 1;
+      if(va > vb) return sortAsc ? 1 : -1;
+      return 0;
+    });
+    const tb = $("tbody"); tb.innerHTML = "";
+    rows.forEach((p, i) => {
+      const tr = document.createElement("tr");
+      const newBadge = sessionNew.has(p.uid) ? '<span class="badge">新</span>' : (Number(p.ts) >= today0 ? '<span class="badge blue">今日</span>' : '');
+      tr.innerHTML = '<td class="time">'+(i+1)+'</td>'+
+        '<td class="nm">'+escapeHtml(p.name)+newBadge+'</td>'+
+        '<td>'+escapeHtml(p.platform)+'</td>'+
+        '<td>v'+escapeHtml(p.ver)+'</td>'+
+        '<td class="time">'+fmtTime(p.ts)+'</td>';
+      tb.appendChild(tr);
+    });
+    $("tblEmpty").style.display = rows.length ? "none" : "block";
+    $("tblEmpty").textContent = list.length ? "没有匹配的玩家姓名。" : "还没有玩家数据。玩家在游戏里输入姓名后，这里会自动出现。";
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  async function refresh(){
+    if(busy) return;
+    busy = true;
+    try{
+      const res = await fetch(FEED + "&cachebust=" + Date.now(), {cache:"no-store"});
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const text = await res.text();
+      const lines = text.split("\n").map(s=>s.trim()).filter(Boolean);
+      let got = 0;
+      for(const line of lines.slice(-MAX_MSG)){
+        try{ const m = JSON.parse(line); if(m.event === "message"){ ingest(m); got++; } }catch(e){}
+      }
+      saveStore();
+      $("dot").classList.remove("off");
+      $("netTxt").textContent = "已连接玩家通道 · " + new Date().toLocaleTimeString("zh-CN") + " 更新";
+      if(got && sessionNew.size) { /* 有新数据 */ }
+      render();
+    }catch(err){
+      $("dot").classList.add("off");
+      $("netTxt").textContent = "连接失败（显示本机缓存）· " + new Date().toLocaleTimeString("zh-CN");
+      render();
+    }finally{
+      busy = false;
+    }
+  }
+
+  // 事件（普通 DOM，无第三方库）
+  $("btnRefresh").onclick = () => { refresh(); toast("已刷新"); };
+  $("q").oninput = render;
+  $("autoRef").onchange = () => {
+    if($("autoRef").checked){ timer = setInterval(refresh, 10000); } else { clearInterval(timer); timer = null; }
+  };
+  document.querySelectorAll("th[data-k]").forEach(th => {
+    th.onclick = () => {
+      const k = th.getAttribute("data-k");
+      if(sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = false; }
+      render();
+    };
+  });
+  $("btnExport").onclick = () => {
+    const blob = new Blob([JSON.stringify(store, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ridgeline_players_" + new Date().toISOString().slice(0,10) + ".json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("已导出玩家记录");
+  };
+  $("btnImport").onclick = () => $("fileIn").click();
+  $("fileIn").onchange = (ev) => {
+    const f = ev.target.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const o = JSON.parse(String(rd.result));
+        if(!o || !o.players) throw new Error("bad");
+        Object.keys(o.players).forEach(uid => {
+          const p = o.players[uid];
+          if(!store.players[uid]) store.players[uid] = p;
+          else store.players[uid].ts = Math.max(Number(store.players[uid].ts||0), Number(p.ts||0));
+        });
+        saveStore(); render(); toast("已导入 " + Object.keys(o.players).length + " 条记录");
+      }catch(e){ toast("导入失败：不是有效的玩家 JSON"); }
+      ev.target.value = "";
+    };
+    rd.readAsText(f);
+  };
+  $("btnClear").onclick = () => {
+    if(!confirm("确定清空本机浏览器里保存的玩家记录？（不会影响游戏端和在线通道）")) return;
+    store = { players: {} }; sessionNew = new Set(); saveStore(); render(); toast("已清空本机记录");
+  };
+
+  loadStore();
+  render();
+  refresh();
+  timer = setInterval(refresh, 10000);
+})();
+</script>
+
+
+<p id="aigc-visible-label" data-aigc-label="v1" role="note" style="display:block!important;visibility:visible!important;opacity:1!important;position:static!important;color:#808080!important;background:transparent!important;border:0!important;font:10px/1.3 sans-serif!important;text-align:right!important;padding:0!important;margin:4px 0 0!important;height:auto!important;max-height:none!important;overflow:visible!important;">AI生成</p></body></html>
