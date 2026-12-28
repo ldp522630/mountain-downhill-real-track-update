@@ -3,332 +3,358 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>山地速降：真实赛道 · 玩家信息中心</title>
 <style>
-:root{
-  --bg:#080b09; --bg2:#0f1511; --card:rgba(16,23,18,.86); --line:rgba(255,138,42,.22);
-  --cream:#f4efe3; --muted:#9aa79b; --accent:#ff8a2a; --accent2:#59e0ff; --green:#4fe08a; --red:#ff5a4f;
-}
+:root{--bg:#070a08;--card:rgba(15,22,17,.88);--card2:rgba(22,31,24,.9);--line:rgba(255,255,255,.07);--line2:rgba(255,138,42,.28);--cream:#f4efe3;--muted:#93a195;--accent:#ff8a2a;--accent2:#59e0ff;--green:#4fe08a;--red:#ff5a4f;--gold:#ffd166}
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
-  background:
-    radial-gradient(1100px 600px at 12% -10%, rgba(255,138,42,.16), transparent 60%),
-    radial-gradient(900px 520px at 92% 0%, rgba(89,224,255,.10), transparent 60%),
-    linear-gradient(180deg,var(--bg),#050705 70%);
-  color:var(--cream); min-height:100vh; padding-bottom:40px;
-}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-header{padding:26px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;color:var(--cream);min-height:100vh;padding-bottom:40px;
+background:radial-gradient(1200px 600px at 10% -10%,rgba(255,138,42,.15),transparent 60%),radial-gradient(900px 520px at 95% 0%,rgba(89,224,255,.09),transparent 60%),linear-gradient(180deg,#070a08,#040605 70%)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{padding:24px 0 10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,#ff8a2a,#c8470c);display:grid;place-items:center;font-weight:900;font-size:22px;color:#160a03;box-shadow:0 6px 22px rgba(255,138,42,.35)}
+.logo{width:48px;height:48px;border-radius:13px;background:linear-gradient(145deg,#ff9a3d,#c8470c);display:grid;place-items:center;font-weight:900;font-size:23px;color:#160a03;box-shadow:0 6px 22px rgba(255,138,42,.35)}
 .brand h1{font-size:24px;letter-spacing:1px}
 .brand small{display:block;color:var(--muted);font-weight:400;font-size:12px;letter-spacing:2px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,138,42,.08);font-size:13px;color:#ffd9b3}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.hright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,138,42,.08);font-size:13px;color:#ffd9b3}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex:none}
 .dot.off{background:var(--red);box-shadow:0 0 10px var(--red)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
-.stat{background:var(--card);border:1px solid rgba(255,255,255,.06);border-top:2px solid var(--accent);border-radius:14px;padding:14px 16px}
-.stat .k{font-size:12px;color:var(--muted);letter-spacing:1px}
-.stat .v{font-size:32px;font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums}
-.stat.blue{border-top-color:var(--accent2)} .stat.green{border-top-color:var(--green)}
-.stat .sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-h2{font-size:17px;letter-spacing:1px;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
-h2::before{content:"";width:4px;height:18px;background:var(--accent);border-radius:2px}
-.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
-@media(max-width:860px){.grid2{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px}
-.newlist{display:flex;flex-direction:column;gap:10px}
-.newrow{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:rgba(255,138,42,.07);border:1px solid rgba(255,138,42,.25)}
-.newrow .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#170b03;background:linear-gradient(145deg,#ffb060,#ff7a1a);flex:none}
-.newrow .nm{font-weight:800;font-size:16px}
-.newrow .meta{font-size:12px;color:var(--muted)}
-.newrow .tag{margin-left:auto;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--green);color:#04180c;white-space:nowrap}
-.newrow.old{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.07)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:14px;padding:12px 14px;min-width:0}
+.kpi.blue{border-top-color:var(--accent2)}.kpi.green{border-top-color:var(--green)}.kpi.gold{border-top-color:var(--gold)}
+.kpi .k{font-size:12px;color:var(--muted);letter-spacing:.5px;white-space:nowrap}
+.kpi .v{font-size:27px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .sub{font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h2{font-size:16px;letter-spacing:1px;margin:20px 0 10px;display:flex;align-items:center;gap:9px}
+h2::before{content:"";width:4px;height:17px;background:var(--accent);border-radius:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.main{display:grid;grid-template-columns:400px 1fr;gap:14px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:1fr}}
+.tools{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+input[type=text],input[type=search]{background:#0a100c;border:1px solid rgba(255,255,255,.12);color:var(--cream);padding:9px 12px;border-radius:10px;font-size:14px;outline:none;min-width:0;flex:1}
+input:focus{border-color:var(--accent)}
+button,.btn{background:linear-gradient(145deg,#ff9a3d,#e06a12);color:#1a0c02;border:none;font-weight:800;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+button.ghost{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid rgba(255,255,255,.12)}
+button:hover{filter:brightness(1.09)} button:active{transform:translateY(1px)}
+.plist{display:flex;flex-direction:column;gap:8px;max-height:640px;overflow:auto;padding-right:4px}
+.pcard{display:flex;gap:11px;align-items:center;padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid transparent;cursor:pointer;transition:.15s}
+.pcard:hover{background:rgba(255,138,42,.08)}
+.pcard.sel{background:rgba(255,138,42,.11);border-color:var(--line2)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#120803;flex:none;font-size:17px}
+.pcard .info{min-width:0;flex:1}
+.pcard .nm{font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:6px}
+.pcard .meta{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onl{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green);flex:none}
+.onl.off{background:#56615a;box-shadow:none}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;padding:1.5px 7px;border-radius:999px;background:var(--green);color:#04180c;white-space:nowrap}
+.badge.blue{background:var(--accent2);color:#03222b}.badge.grey{background:rgba(255,255,255,.13);color:#cfd8cf}
+.empty{color:var(--muted);font-size:14px;padding:18px 6px;line-height:1.8;text-align:center}
+.detail .dhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.detail .dhead .av{width:56px;height:56px;font-size:23px}
+.detail .dname{font-size:24px;font-weight:900;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.detail .dsub{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.7}
+.statepill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.statepill.on{background:rgba(79,224,138,.14);color:#7dffb4;border:1px solid rgba(79,224,138,.35)}
+.statepill.off{background:rgba(255,255,255,.06);color:#a9b5ab;border:1px solid rgba(255,255,255,.12)}
+.assets{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+@media(max-width:700px){.assets{grid-template-columns:repeat(3,1fr)}}
+.asset{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:11px;padding:10px}
+.asset .k{font-size:11.5px;color:var(--muted)}
+.asset .v{font-weight:900;font-size:17px;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asset.gold .v{color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.5px;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblwrap{overflow:auto;max-height:300px;border-radius:11px;margin-top:8px}
+.progress{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#ff8a2a,#ffd166);border-radius:3px}
+.newrow{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:11px;background:rgba(255,138,42,.07);border:1px solid rgba(255,138,42,.22);margin-bottom:8px}
+.newrow.old{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.06)}
+.newrow .av{width:34px;height:34px;font-size:14px}
+.newrow .nm{font-weight:800;font-size:14.5px}
+.newrow .meta{font-size:11.5px;color:var(--muted)}
+.newrow .tag{margin-left:auto;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--green);color:#04180c;white-space:nowrap}
 .newrow.old .tag{background:rgba(255,255,255,.12);color:#cfd8cf}
-.empty{color:var(--muted);font-size:14px;padding:14px 4px;line-height:1.7}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px}
-input[type=text],input[type=search]{background:#0a0f0b;border:1px solid rgba(255,255,255,.12);color:var(--cream);padding:10px 13px;border-radius:10px;font-size:14px;min-width:200px;outline:none}
-input[type=text]:focus,input[type=search]:focus{border-color:var(--accent)}
-button,.btn{background:linear-gradient(145deg,#ff9a3d,#e06a12);color:#1a0c02;border:none;font-weight:800;padding:10px 15px;border-radius:10px;cursor:pointer;font-size:14px}
-button.ghost,.btn.ghost{background:rgba(255,255,255,.07);color:var(--cream);border:1px solid rgba(255,255,255,.12)}
-button:hover{filter:brightness(1.08)} button:active{transform:translateY(1px)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:10px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
-th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1px;cursor:pointer;user-select:none;white-space:nowrap}
-td.nm{font-weight:800}
-td.time{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--green);color:#04180c;margin-left:8px}
-.badge.blue{background:var(--accent2);color:#03222b}
-.tblwrap{overflow:auto;max-height:460px;border-radius:12px}
-.ginfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.gitem{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px}
-.gitem .k{font-size:12px;color:var(--muted)} .gitem .v{font-weight:800;font-size:16px;margin-top:3px}
+.ginfo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:560px){.ginfo{grid-template-columns:repeat(2,1fr)}}
+.gitem{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px;padding:10px}
+.gitem .k{font-size:11.5px;color:var(--muted)}.gitem .v{font-weight:800;font-size:14px;margin-top:2px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
 footer{margin-top:24px;color:var(--muted);font-size:12.5px;line-height:1.9;border-top:1px solid rgba(255,255,255,.07);padding-top:14px}
 footer a{color:var(--accent2);text-decoration:none}
 .note{font-size:12.5px;color:var(--muted);line-height:1.8}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#122016;border:1px solid var(--line);color:var(--cream);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;font-size:14px;z-index:99}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#122016;border:1px solid var(--line2);color:var(--cream);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;font-size:14px;z-index:99}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(255,138,42,.35);border-radius:6px}
 </style>
-<meta name="AIGC" content="{&#34;AIGC&#34;:{&#34;Label&#34;:&#34;1&#34;,&#34;ContentProducer&#34;:&#34;001191340000711771143J00000&#34;,&#34;ProduceID&#34;:&#34;616f9244cf3df5de32dca9687c69f702d3bcfd77269d80e4eb0c57c9205f07f2&#34;,&#34;ReservedCode1&#34;:&#34;&#34;,&#34;ContentPropagator&#34;:&#34;001191340000711771143J00000&#34;,&#34;PropagateID&#34;:&#34;616f9244cf3df5de32dca9687c69f702d3bcfd77269d80e4eb0c57c9205f07f2&#34;,&#34;ReservedCode2&#34;:&#34;&#34;}}"/></head>
+<meta name="AIGC" content="{&#34;AIGC&#34;:{&#34;Label&#34;:&#34;1&#34;,&#34;ContentProducer&#34;:&#34;001191340000711771143J00000&#34;,&#34;ProduceID&#34;:&#34;2fbc7549846c8df1f388fe4ae7f576f507f35c8bc7959b4b796c549cfdb530ac&#34;,&#34;ReservedCode1&#34;:&#34;&#34;,&#34;ContentPropagator&#34;:&#34;001191340000711771143J00000&#34;,&#34;PropagateID&#34;:&#34;2fbc7549846c8df1f388fe4ae7f576f507f35c8bc7959b4b796c549cfdb530ac&#34;,&#34;ReservedCode2&#34;:&#34;&#34;}}"/></head>
 <body>
 <div class="wrap">
   <header>
     <div class="brand">
       <div class="logo">R</div>
-      <div><h1>山地速降 · 玩家信息中心</h1><small>RIDGELINE DH · PLAYER CENTER</small></div>
+      <div><h1>山地速降 · 玩家信息中心</h1><small>RIDGELINE DH · PLAYER INFO CENTER</small></div>
     </div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <div class="hright">
       <span class="pill"><span class="dot" id="dot"></span><span id="netTxt">正在连接玩家数据…</span></span>
       <button class="ghost" id="btnRefresh">立即刷新</button>
     </div>
   </header>
 
-  <div class="stats">
-    <div class="stat"><div class="k">总玩家数（本页记录）</div><div class="v" id="stTotal">0</div><div class="sub">历史累计（本机浏览器保存）</div></div>
-    <div class="stat green"><div class="k">今日新增玩家</div><div class="v" id="stToday">0</div><div class="sub" id="stTodaySub">—</div></div>
-    <div class="stat blue"><div class="k">本次打开检测到的新玩家</div><div class="v" id="stNew">0</div><div class="sub">实时从游戏端收到</div></div>
-    <div class="stat"><div class="k">最新进入玩家</div><div class="v" id="stLast" style="font-size:22px">—</div><div class="sub" id="stLastTime">—</div></div>
+  <div class="kpis">
+    <div class="kpi"><div class="k">总玩家</div><div class="v" id="kTotal">0</div><div class="sub">历史累计</div></div>
+    <div class="kpi green"><div class="k">当前在线</div><div class="v" id="kOnline">0</div><div class="sub">5 分钟内有心跳</div></div>
+    <div class="kpi blue"><div class="k">今日新增</div><div class="v" id="kToday">0</div><div class="sub">今日 00:00 起</div></div>
+    <div class="kpi"><div class="k">本次打开发现的新玩家</div><div class="v" id="kNew">0</div><div class="sub">实时收到</div></div>
+    <div class="kpi gold"><div class="k">累计游玩时长</div><div class="v" id="kTime">0m</div><div class="sub">所有玩家合计</div></div>
+    <div class="kpi blue"><div class="k">玩家金币总额</div><div class="v" id="kCoins">0</div><div class="sub">最近上报的总资产</div></div>
   </div>
 
-  <div class="grid2">
+  <div class="main">
+    <div>
+      <h2>玩家列表 <span class="note" id="listCount" style="font-weight:400"></span></h2>
+      <div class="card">
+        <div class="tools">
+          <input type="search" id="q" placeholder="搜索玩家姓名…"/>
+          <button class="ghost" id="btnOnlyOnline">只看在线</button>
+        </div>
+        <div class="plist" id="plist"></div>
+      </div>
+    </div>
+    <div>
+      <h2>玩家详情</h2>
+      <div class="card detail" id="detail">
+        <div class="empty">从左侧选择一位玩家查看详细资料。<br/>玩家在游戏里输入姓名后，这里会自动出现新玩家。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:4px">
     <div>
       <h2>新玩家进入游戏</h2>
-      <div class="card"><div class="newlist" id="newList"></div></div>
+      <div class="card" id="newList"></div>
     </div>
     <div>
       <h2>游戏信息</h2>
-      <div class="card"><div class="ginfo">
-        <div class="gitem"><div class="k">当前版本</div><div class="v">v10.10</div></div>
-        <div class="gitem"><div class="k">真实赛道</div><div class="v">40 条 + 百人场 + 无尽</div></div>
-        <div class="gitem"><div class="k">战车 / 装备</div><div class="v">200 台 / 800 件</div></div>
-        <div class="gitem"><div class="k">百人同场</div><div class="v">100 位车手</div></div>
-        <div class="gitem"><div class="k">画质档位</div><div class="v">流畅 / 标准 / 高清 / 超高清</div></div>
-        <div class="gitem"><div class="k">平台</div><div class="v">Android · PC</div></div>
+      <div class="card">
+        <div class="ginfo">
+          <div class="gitem"><div class="k">当前版本</div><div class="v">v10.11</div></div>
+          <div class="gitem"><div class="k">真实赛道</div><div class="v">40 条 + 百人场 + 无尽</div></div>
+          <div class="gitem"><div class="k">战车 / 装备</div><div class="v">200 台 / 800 件</div></div>
+          <div class="gitem"><div class="k">百人同场</div><div class="v">100 位车手</div></div>
+          <div class="gitem"><div class="k">画质档位</div><div class="v">流畅 / 标准 / 高清 / 超高清</div></div>
+          <div class="gitem"><div class="k">联网方式</div><div class="v">跨互联网（无需局域网）</div></div>
+        </div>
+        <div class="tools" style="margin:12px 0 0">
+          <button class="ghost" id="btnExport">导出 JSON</button>
+          <button class="ghost" id="btnImport">导入 JSON</button>
+          <input type="file" id="fileIn" accept="application/json" style="display:none"/>
+          <button class="ghost" id="btnClear">清空本机记录</button>
+          <label class="note" style="margin-left:auto;display:flex;align-items:center;gap:6px"><input type="checkbox" id="autoRef" checked=""/> 自动刷新（10 秒）</label>
+        </div>
+        <p class="note" style="margin-top:8px">游戏通过公共消息通道（ntfy.sh）实时上报：新玩家进入 / 资产档案 / 每张地图的游玩时长 / 在线心跳（每 120 秒）。本页把收到的数据保存在当前浏览器 localStorage，长期记录请定期「导出 JSON」备份。</p>
       </div>
-      <p class="note" style="margin-top:10px">玩家打开游戏后会先被要求输入车手姓名，姓名会显示在游戏主界面，并实时上报到本页「新玩家进入游戏」。数据通道：<b>ntfy.sh</b> 公共频道（跨互联网，无需局域网）。</p>
-      </div>
     </div>
-  </div>
-
-  <h2>全部玩家</h2>
-  <div class="card">
-    <div class="tools">
-      <input type="search" id="q" placeholder="搜索玩家姓名…"/>
-      <button class="ghost" id="btnExport">导出 JSON</button>
-      <button class="ghost" id="btnImport">导入 JSON</button>
-      <input type="file" id="fileIn" accept="application/json" style="display:none"/>
-      <button class="ghost" id="btnClear">清空本机记录</button>
-      <label class="note" style="margin-left:auto;display:flex;align-items:center;gap:6px"><input type="checkbox" id="autoRef" checked=""/> 自动刷新（10 秒）</label>
-    </div>
-    <div class="tblwrap">
-      <table>
-        <thead><tr>
-          <th data-k="ts">#</th><th data-k="name">玩家姓名</th><th data-k="platform">平台</th><th data-k="ver">版本</th><th data-k="ts">进入时间</th>
-        </tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-    <div class="empty" id="tblEmpty">还没有玩家数据。玩家在游戏里输入姓名后，这里会自动出现。</div>
   </div>
 
   <footer>
-    数据只包含玩家在游戏里输入的<b>车手姓名</b>、进入时间、游戏版本、设备系统类型（如 Android），不包含任何其它个人信息。<br/>
-    隐私政策：<a href="https://ldp522630.github.io/mtb-dh-real-track-privacy/#zh" target="_blank" rel="noopener">https://ldp522630.github.io/mtb-dh-real-track-privacy/#zh</a><br/>
-    说明：本页为纯静态 HTML，可直接放到 GitHub Pages / 任意静态托管；在线数据来自公共消息通道 ntfy.sh（缓存约 12 小时），本页会把看过的玩家保存到当前浏览器 localStorage，长期记录请定期点「导出 JSON」备份。
+    本页仅展示玩家在游戏内填写的车手姓名与游戏统计信息（金币总资产、车辆/装备/人物数量、玩过的地图与停留时长、在线状态、游戏版本、设备系统类型），不包含任何其它个人信息。<br/>
+    隐私政策：<a href="https://ldp522630.github.io/mtb-dh-real-track-privacy/#zh" target="_blank" rel="noopener">https://ldp522630.github.io/mtb-dh-real-track-privacy/#zh</a> · 在线通道缓存约 12 小时；「离线」= 超过 5 分钟没有收到该玩家的心跳。
   </footer>
 </div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
-  const TOPIC = "ridge_dh_players_ldp522630_7f3a9c";
-  const FEED = "https://ntfy.sh/" + TOPIC + "/json?poll=1&since=12h";
-  const LS_KEY = "ridge_players_v1";
-  const MAX_MSG = 120;
-  let store = { players: {} };       // uid -> {uid,name,platform,ver,ts,first_seen,last_seen}
-  let sessionNew = new Set();        // 本次打开新发现
-  let sortKey = "ts", sortAsc = false;
-  let timer = null, busy = false;
+  const BASE = "ridge_dh_players_ldp522630_7f3a9c";
+  const FEEDS = [
+    {url:"https://ntfy.sh/"+BASE+"/json?poll=1&since=12h", kind:"join"},
+    {url:"https://ntfy.sh/"+BASE+"_play/json?poll=1&since=12h", kind:"play"},
+    {url:"https://ntfy.sh/"+BASE+"_hb/json?poll=1&since=12h", kind:"hb"}
+  ];
+  const LS_KEY="ridge_players_v2", OLD_KEY="ridge_players_v1", ONLINE_WIN=300;
+  let store={players:{},seen:{}};
+  let sessionNew=new Set(), selected=null, onlyOnline=false, busy=false, timer=null, lastOk=0;
 
-  const $ = (id) => document.getElementById(id);
-  const toast = (msg) => { const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2200); };
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200);};
+  const nowS=()=>Math.floor(Date.now()/1000);
+  const colorOf=n=>{const c=["#ff9a3d","#59e0ff","#4fe08a","#ffd166","#ff6f91","#b388ff","#7ee787","#f78c6c"];let h=0;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return c[h%c.length];};
+  const pad=n=>String(n).padStart(2,"0");
+  function fmtTime(ts){ if(!ts) return "—"; const d=new Date(ts*1000); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes()); }
+  function fmtDur(s){ s=Math.max(0,Math.round(s||0)); if(s<60) return s+" 秒"; const m=Math.floor(s/60); if(m<60) return m+" 分 "+(s%60)+" 秒"; const h=Math.floor(m/60); return h+" 小时 "+(m%60)+" 分"; }
+  function fmtNum(n){ return Number(n||0).toLocaleString("zh-CN"); }
+  function ago(ts){ if(!ts) return "—"; const d=nowS()-ts; if(d<60) return "刚刚"; if(d<3600) return Math.floor(d/60)+" 分钟前"; if(d<86400) return Math.floor(d/3600)+" 小时前"; return Math.floor(d/86400)+" 天前"; }
+  function isOnline(p){ return p.last_hb && (nowS()-Number(p.last_hb))<=ONLINE_WIN; }
 
-  function loadStore(){
-    try{ const raw = localStorage.getItem(LS_KEY); if(raw){ const o = JSON.parse(raw); if(o && o.players) store = o; } }catch(e){}
+  function load(){
+    try{ const raw=localStorage.getItem(LS_KEY); if(raw){ const o=JSON.parse(raw); if(o&&o.players) store=o; } }catch(e){}
+    if(!store.seen) store.seen={};
+    if(!Object.keys(store.players).length){ // 兼容旧版网页数据
+      try{ const old=JSON.parse(localStorage.getItem(OLD_KEY)||"null"); if(old&&old.players) Object.values(old.players).forEach(p=>{ store.players[p.uid]={uid:p.uid,name:p.name,platform:p.platform,ver:p.ver,first_ts:p.ts,last_ts:p.ts,coins:0,level:0,bikes:0,gear:0,chars:0,tracks:0,total_time:0,maps:{}}; }); }catch(e){}
+    }
   }
-  function saveStore(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){} }
-  function fmtTime(ts){
-    if(!ts) return "—";
-    const d = new Date(ts*1000);
-    const p = (n)=>String(n).padStart(2,"0");
-    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+  function save(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(store)); }catch(e){} }
+  function getP(uid,name){
+    let p=store.players[uid];
+    if(!p){ p={uid:uid,name:name||"未知车手",platform:"—",ver:"—",first_ts:nowS(),last_ts:nowS(),coins:0,level:1,bikes:0,gear:0,chars:0,tracks:0,total_time:0,maps:{}}; store.players[uid]=p; }
+    return p;
   }
-  function startOfToday(){ const d=new Date(); d.setHours(0,0,0,0); return Math.floor(d.getTime()/1000); }
-  function colorOf(name){
-    const cols=["#ff9a3d","#59e0ff","#4fe08a","#ffd166","#ff6f91","#b388ff","#7ee787","#f78c6c"];
-    let h=0; for(let i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))>>>0;
-    return cols[h%cols.length];
-  }
-
-  function ingest(msg){
-    if(!msg || msg.event !== "message" || !msg.message) return;
-    let p;
-    try{ p = JSON.parse(msg.message); }catch(e){ return; }
-    if(!p || p.event !== "join" || !p.name) return;
-    const uid = String(p.uid || p.name);
-    const ts = Number(p.ts || msg.time || Math.floor(Date.now()/1000));
-    const now = Math.floor(Date.now()/1000);
-    const rec = store.players[uid];
-    if(!rec){
-      store.players[uid] = { uid, name:String(p.name).slice(0,14), platform:String(p.platform||"—"), ver:String(p.ver||"—"), ts, first_seen: now, last_seen: ts };
-      sessionNew.add(uid);
-    } else {
-      rec.name = String(p.name).slice(0,14) || rec.name;
-      rec.platform = String(p.platform||rec.platform);
-      rec.ver = String(p.ver||rec.ver);
-      rec.ts = Math.max(Number(rec.ts||0), ts);
-      rec.last_seen = Math.max(Number(rec.last_seen||0), ts);
+  function ingest(msg,kind){
+    if(!msg||msg.event!=="message"||!msg.message) return;
+    if(msg.id && store.seen[msg.id]) return;
+    let d; try{ d=JSON.parse(msg.message); }catch(e){ return; }
+    if(!d||!d.event) return;
+    if(msg.id) store.seen[msg.id]=1;
+    const ts=Number(d.ts||msg.time||nowS());
+    if(d.event==="join"||d.event==="profile"){
+      if(!d.name) return;
+      const uid=String(d.uid||d.name), existed=!!store.players[uid];
+      const p=getP(uid,d.name);
+      p.name=String(d.name).slice(0,14); if(d.platform) p.platform=String(d.platform); if(d.ver) p.ver=String(d.ver);
+      p.first_ts=Math.min(Number(p.first_ts||ts),ts); p.last_ts=Math.max(Number(p.last_ts||0),ts);
+      ["coins","level","bikes","gear","chars","tracks"].forEach(k=>{ if(typeof d[k]==="number") p[k]=d[k]; });
+      if(typeof d.total_time==="number") p.total_time=Math.max(Number(p.total_time||0),d.total_time);
+      if(typeof d.maps_played==="number") p.maps_played=d.maps_played;
+      if(d.event==="join"){ if(!existed) sessionNew.add(uid); p.last_hb=Math.max(Number(p.last_hb||0),ts); }
+      p.last_ts=Math.max(Number(p.last_ts||0),ts);
+    } else if(d.event==="play"){
+      const uid=String(d.uid||d.name||""); if(!uid) return;
+      const p=getP(uid,d.name);
+      if(d.name) p.name=String(d.name).slice(0,14);
+      const mid=String(d.map||"unknown"), dur=Math.max(0,Number(d.dur||0));
+      if(!p.maps||typeof p.maps!=="object") p.maps={};
+      const m=p.maps[mid]||{name:String(d.map_name||mid),seconds:0,visits:0,last:0};
+      m.name=String(d.map_name||m.name); m.seconds=Number(m.seconds||0)+dur; m.visits=Number(m.visits||0)+1; m.last=Math.max(Number(m.last||0),ts);
+      p.maps[mid]=m;
+      p.total_time=Math.max(Number(p.total_time||0), Object.values(p.maps).reduce((a,b)=>a+Number(b.seconds||0),0));
+      p.last_ts=Math.max(Number(p.last_ts||0),ts);
+      p.last_hb=Math.max(Number(p.last_hb||0),ts);
+    } else if(d.event==="hb"){
+      const uid=String(d.uid||d.name||""); if(!uid) return;
+      const p=getP(uid,d.name);
+      p.last_hb=Math.max(Number(p.last_hb||0),ts); p.last_ts=Math.max(Number(p.last_ts||0),ts);
+      if(d.name) p.name=String(d.name).slice(0,14);
     }
   }
 
+  function allPlayers(){ return Object.values(store.players); }
   function render(){
-    const list = Object.values(store.players);
-    const today0 = startOfToday();
-    const today = list.filter(p => Number(p.ts) >= today0).length;
-    $("stTotal").textContent = list.length;
-    $("stToday").textContent = today;
-    $("stTodaySub").textContent = "从今日 00:00 起进入的玩家";
-    $("stNew").textContent = sessionNew.size;
-    const sorted = list.slice().sort((a,b)=> Number(b.ts||0)-Number(a.ts||0));
-    if(sorted.length){
-      $("stLast").textContent = sorted[0].name;
-      $("stLastTime").textContent = fmtTime(sorted[0].ts) + " · " + sorted[0].platform + " · v" + sorted[0].ver;
-    } else {
-      $("stLast").textContent = "—"; $("stLastTime").textContent = "等待新玩家…";
-    }
+    const list=allPlayers(), today0=(()=>{const d=new Date();d.setHours(0,0,0,0);return Math.floor(d.getTime()/1000);})();
+    const online=list.filter(isOnline);
+    $("kTotal").textContent=list.length;
+    $("kOnline").textContent=online.length;
+    $("kToday").textContent=list.filter(p=>Number(p.first_ts||0)>=today0).length;
+    $("kNew").textContent=sessionNew.size;
+    $("kTime").textContent=fmtDur(list.reduce((a,p)=>a+Number(p.total_time||0),0));
+    $("kCoins").textContent=fmtNum(list.reduce((a,p)=>a+Math.max(0,Number(p.coins||0)),0));
 
-    // 新玩家列表：本次打开新发现优先 + 最近 24 小时
-    const nl = $("newList");
-    nl.innerHTML = "";
-    const recent = sorted.filter(p => sessionNew.has(p.uid) || Number(p.ts) >= Math.floor(Date.now()/1000) - 86400).slice(0,8);
-    if(!recent.length){
-      nl.innerHTML = '<div class="empty">暂时还没有新玩家进入。<br>让玩家打开游戏并输入姓名，本页 10 秒内会自动刷新出现（也可以点右上角「立即刷新」）。</div>';
-    } else {
-      recent.forEach(p => {
-        const isNew = sessionNew.has(p.uid);
-        const row = document.createElement("div");
-        row.className = "newrow" + (isNew ? "" : " old");
-        row.innerHTML = '<div class="av" style="background:'+colorOf(p.name)+'">'+escapeHtml(p.name.slice(0,1))+'</div>'+
-          '<div><div class="nm">'+escapeHtml(p.name)+'</div><div class="meta">'+fmtTime(p.ts)+' · '+escapeHtml(p.platform)+' · v'+escapeHtml(p.ver)+'</div></div>'+
-          '<div class="tag">'+(isNew?'新玩家':'最近')+'</div>';
-        nl.appendChild(row);
-      });
-    }
+    if(selected && !store.players[selected]) selected=null;
+    if(!selected && list.length) selected=list.slice().sort((a,b)=>Number(b.last_ts||0)-Number(a.last_ts||0))[0].uid;
 
-    // 表格
-    const q = ($("q").value || "").trim().toLowerCase();
-    let rows = list.filter(p => !q || p.name.toLowerCase().includes(q));
-    rows.sort((a,b)=>{
-      let va = a[sortKey], vb = b[sortKey];
-      if(sortKey === "ts"){ va = Number(va||0); vb = Number(vb||0); }
-      else { va = String(va||""); vb = String(vb||""); }
-      if(va < vb) return sortAsc ? -1 : 1;
-      if(va > vb) return sortAsc ? 1 : -1;
-      return 0;
+    // 列表
+    const q=($("q").value||"").trim().toLowerCase();
+    let rows=list.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!onlyOnline||isOnline(p)));
+    rows.sort((a,b)=>Number(b.last_ts||0)-Number(a.last_ts||0));
+    const pl=$("plist"); pl.innerHTML="";
+    $("listCount").textContent="共 "+list.length+" 人 · 在线 "+online.length+" 人";
+    if(!rows.length){ pl.innerHTML='<div class="empty">'+(list.length?"没有符合条件的玩家。":"还没有玩家。玩家在游戏里输入姓名后会自动出现。")+'</div>'; }
+    rows.forEach(p=>{
+      const el=document.createElement("div");
+      el.className="pcard"+(p.uid===selected?" sel":"");
+      const badges=(sessionNew.has(p.uid)?'<span class="badge">新</span>':"")+(p.first_ts>=today0?'<span class="badge blue">今日</span>':"");
+      el.innerHTML='<div class="av" style="background:'+colorOf(p.name)+'">'+esc(p.name.slice(0,1))+'</div>'+
+        '<div class="info"><div class="nm">'+esc(p.name)+' <span class="onl'+(isOnline(p)?"":" off")+'"></span>'+badges+'</div>'+
+        '<div class="meta">金币 '+fmtNum(p.coins)+' · 地图 '+(p.maps?Object.keys(p.maps).length:0)+' 张 · 时长 '+fmtDur(p.total_time)+'</div></div>'+
+        '<div class="meta" style="text-align:right">'+(isOnline(p)?"在线":ago(p.last_ts))+'</div>';
+      el.onclick=()=>{ selected=p.uid; render(); };
+      pl.appendChild(el);
     });
-    const tb = $("tbody"); tb.innerHTML = "";
-    rows.forEach((p, i) => {
-      const tr = document.createElement("tr");
-      const newBadge = sessionNew.has(p.uid) ? '<span class="badge">新</span>' : (Number(p.ts) >= today0 ? '<span class="badge blue">今日</span>' : '');
-      tr.innerHTML = '<td class="time">'+(i+1)+'</td>'+
-        '<td class="nm">'+escapeHtml(p.name)+newBadge+'</td>'+
-        '<td>'+escapeHtml(p.platform)+'</td>'+
-        '<td>v'+escapeHtml(p.ver)+'</td>'+
-        '<td class="time">'+fmtTime(p.ts)+'</td>';
-      tb.appendChild(tr);
-    });
-    $("tblEmpty").style.display = rows.length ? "none" : "block";
-    $("tblEmpty").textContent = list.length ? "没有匹配的玩家姓名。" : "还没有玩家数据。玩家在游戏里输入姓名后，这里会自动出现。";
+
+    renderDetail(selected);
+    renderNew();
   }
 
-  function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function renderDetail(uid){
+    const box=$("detail");
+    const p=uid?store.players[uid]:null;
+    if(!p){ box.innerHTML='<div class="empty">从左侧选择一位玩家查看详细资料。</div>'; return; }
+    const on=isOnline(p);
+    const maps=p.maps&&typeof p.maps==="object"?Object.entries(p.maps).map(([id,m])=>({id,...m})).sort((a,b)=>Number(b.seconds||0)-Number(a.seconds||0)):[];
+    const maxSec=maps.length?Math.max(1,...maps.map(m=>Number(m.seconds||0))):1;
+    const sumMaps=maps.reduce((a,m)=>a+Number(m.seconds||0),0);
+    let html='<div class="dhead"><div class="av" style="background:'+colorOf(p.name)+'">'+esc(p.name.slice(0,1))+'</div>'+
+      '<div style="flex:1;min-width:200px"><div class="dname">'+esc(p.name)+' <span class="statepill '+(on?"on":"off")+'"><span class="dot'+(on?"":" off")+'"></span>'+(on?"在线":"离线")+'</span>'+
+      (sessionNew.has(p.uid)?'<span class="badge">本次新发现</span>':"")+'</div>'+
+      '<div class="dsub">玩家编号 '+esc(String(p.uid).slice(0,12))+' · '+esc(p.platform||"—")+' · v'+esc(p.ver||"—")+'<br>'+
+      '首次进入 '+fmtTime(p.first_ts)+' · 最后在线 '+(p.last_hb?fmtTime(p.last_hb)+"（"+ago(p.last_hb)+"）":"—")+'</div></div></div>';
+    html+='<div class="assets">'+
+      '<div class="asset gold"><div class="k">金币总资产</div><div class="v">'+fmtNum(p.coins)+'</div></div>'+
+      '<div class="asset"><div class="k">等级</div><div class="v">Lv '+(p.level||1)+'</div></div>'+
+      '<div class="asset"><div class="k">拥有战车</div><div class="v">'+(p.bikes||0)+' 台</div></div>'+
+      '<div class="asset"><div class="k">拥有装备</div><div class="v">'+(p.gear||0)+' 件</div></div>'+
+      '<div class="asset"><div class="k">拥有地图</div><div class="v">'+(p.tracks||0)+' 张</div></div>'+
+      '<div class="asset"><div class="k">累计游玩</div><div class="v">'+fmtDur(p.total_time)+'</div></div>'+
+      '</div>';
+    html+='<h2 style="margin-top:18px">玩过的地图（'+maps.length+' 张 · 共 '+fmtDur(sumMaps)+'）</h2>';
+    if(!maps.length){ html+='<div class="empty" style="padding:10px">还没有地图记录。玩家进入任意地图开始比赛后，这里会显示地图名称、累计停留时长和次数。</div>'; }
+    else{
+      html+='<div class="tblwrap"><table><thead><tr><th>地图</th><th class="num">累计时长</th><th class="num">次数</th><th>最近一次</th><th style="width:110px">占比</th></tr></thead><tbody>';
+      maps.forEach(m=>{
+        html+='<tr><td><b>'+esc(m.name||m.id)+'</b><div class="note">'+esc(m.id)+'</div></td><td class="num">'+fmtDur(m.seconds)+'</td><td class="num">'+Number(m.visits||0)+'</td><td>'+fmtTime(m.last)+'</td>'+
+          '<td><div class="progress"><i style="width:'+Math.max(3,Math.round(100*Number(m.seconds||0)/maxSec))+'%"></i></div></td></tr>';
+      });
+      html+='</tbody></table></div>';
+    }
+    box.innerHTML=html;
+  }
+
+  function renderNew(){
+    const box=$("newList");
+    const sorted=allPlayers().slice().sort((a,b)=>Number(b.first_ts||0)-Number(a.first_ts||0));
+    const recent=sorted.filter(p=>sessionNew.has(p.uid)||Number(p.first_ts||0)>=nowS()-86400).slice(0,10);
+    if(!recent.length){ box.innerHTML='<div class="empty">暂时还没有新玩家进入。<br>玩家打开游戏并输入姓名后，本页 10 秒内会自动刷新出现。</div>'; return; }
+    box.innerHTML=recent.map(p=>{
+      const isNew=sessionNew.has(p.uid);
+      return '<div class="newrow'+(isNew?"":" old")+'"><div class="av" style="background:'+colorOf(p.name)+'">'+esc(p.name.slice(0,1))+'</div>'+
+        '<div><div class="nm">'+esc(p.name)+'</div><div class="meta">'+fmtTime(p.first_ts)+' · '+esc(p.platform||"—")+' · v'+esc(p.ver||"—")+'</div></div>'+
+        '<div class="tag">'+(isNew?"新玩家":"最近")+'</div></div>';
+    }).join("");
   }
 
   async function refresh(){
-    if(busy) return;
-    busy = true;
-    try{
-      const res = await fetch(FEED + "&cachebust=" + Date.now(), {cache:"no-store"});
-      if(!res.ok) throw new Error("HTTP " + res.status);
-      const text = await res.text();
-      const lines = text.split("\n").map(s=>s.trim()).filter(Boolean);
-      let got = 0;
-      for(const line of lines.slice(-MAX_MSG)){
-        try{ const m = JSON.parse(line); if(m.event === "message"){ ingest(m); got++; } }catch(e){}
-      }
-      saveStore();
-      $("dot").classList.remove("off");
-      $("netTxt").textContent = "已连接玩家通道 · " + new Date().toLocaleTimeString("zh-CN") + " 更新";
-      if(got && sessionNew.size) { /* 有新数据 */ }
-      render();
-    }catch(err){
-      $("dot").classList.add("off");
-      $("netTxt").textContent = "连接失败（显示本机缓存）· " + new Date().toLocaleTimeString("zh-CN");
-      render();
-    }finally{
-      busy = false;
+    if(busy) return; busy=true;
+    let okAny=false;
+    for(const f of FEEDS){
+      try{
+        const res=await fetch(f.url+"&cachebust="+Date.now(),{cache:"no-store"});
+        if(!res.ok) throw new Error("HTTP "+res.status);
+        const text=await res.text();
+        text.split("\n").map(s=>s.trim()).filter(Boolean).slice(-150).forEach(line=>{ try{ ingest(JSON.parse(line), f.kind); }catch(e){} });
+        okAny=true;
+      }catch(e){}
     }
+    busy=false;
+    if(okAny){ lastOk=Date.now(); $("dot").classList.remove("off"); $("netTxt").textContent="已连接玩家通道 · "+new Date().toLocaleTimeString("zh-CN")+" 更新"; }
+    else { $("dot").classList.add("off"); $("netTxt").textContent="连接失败（显示本机缓存）· "+new Date().toLocaleTimeString("zh-CN"); }
+    // 清理过旧的去重 id，防止 localStorage 无限变大
+    const keys=Object.keys(store.seen); if(keys.length>1200){ keys.slice(0,keys.length-900).forEach(k=>delete store.seen[k]); }
+    save(); render();
   }
 
-  // 事件（普通 DOM，无第三方库）
-  $("btnRefresh").onclick = () => { refresh(); toast("已刷新"); };
-  $("q").oninput = render;
-  $("autoRef").onchange = () => {
-    if($("autoRef").checked){ timer = setInterval(refresh, 10000); } else { clearInterval(timer); timer = null; }
-  };
-  document.querySelectorAll("th[data-k]").forEach(th => {
-    th.onclick = () => {
-      const k = th.getAttribute("data-k");
-      if(sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = false; }
-      render();
-    };
-  });
-  $("btnExport").onclick = () => {
-    const blob = new Blob([JSON.stringify(store, null, 2)], {type:"application/json"});
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "ridgeline_players_" + new Date().toISOString().slice(0,10) + ".json";
-    a.click();
-    URL.revokeObjectURL(a.href);
-    toast("已导出玩家记录");
-  };
-  $("btnImport").onclick = () => $("fileIn").click();
-  $("fileIn").onchange = (ev) => {
-    const f = ev.target.files[0]; if(!f) return;
-    const rd = new FileReader();
-    rd.onload = () => {
-      try{
-        const o = JSON.parse(String(rd.result));
-        if(!o || !o.players) throw new Error("bad");
-        Object.keys(o.players).forEach(uid => {
-          const p = o.players[uid];
-          if(!store.players[uid]) store.players[uid] = p;
-          else store.players[uid].ts = Math.max(Number(store.players[uid].ts||0), Number(p.ts||0));
-        });
-        saveStore(); render(); toast("已导入 " + Object.keys(o.players).length + " 条记录");
-      }catch(e){ toast("导入失败：不是有效的玩家 JSON"); }
-      ev.target.value = "";
-    };
-    rd.readAsText(f);
-  };
-  $("btnClear").onclick = () => {
-    if(!confirm("确定清空本机浏览器里保存的玩家记录？（不会影响游戏端和在线通道）")) return;
-    store = { players: {} }; sessionNew = new Set(); saveStore(); render(); toast("已清空本机记录");
-  };
+  $("btnRefresh").onclick=()=>{ refresh(); toast("已刷新"); };
+  $("q").oninput=render;
+  $("btnOnlyOnline").onclick=()=>{ onlyOnline=!onlyOnline; $("btnOnlyOnline").classList.toggle("ghost"); $("btnOnlyOnline").textContent=onlyOnline?"显示全部":"只看在线"; render(); };
+  $("autoRef").onchange=()=>{ if($("autoRef").checked){ timer=setInterval(refresh,10000); } else { clearInterval(timer); timer=null; } };
+  $("btnExport").onclick=()=>{ const blob=new Blob([JSON.stringify(store,null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="ridgeline_players_"+new Date().toISOString().slice(0,10)+".json"; a.click(); URL.revokeObjectURL(a.href); toast("已导出玩家记录"); };
+  $("btnImport").onclick=()=>$("fileIn").click();
+  $("fileIn").onchange=ev=>{ const f=ev.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ const o=JSON.parse(String(rd.result)); if(!o||!o.players) throw new Error("bad"); Object.keys(o.players).forEach(uid=>{ const p=o.players[uid]; if(!store.players[uid]) store.players[uid]=p; else { const cur=store.players[uid]; cur.total_time=Math.max(Number(cur.total_time||0),Number(p.total_time||0)); cur.coins=Math.max(Number(cur.coins||0),Number(p.coins||0)); cur.last_ts=Math.max(Number(cur.last_ts||0),Number(p.last_ts||0)); if(p.maps){ cur.maps=cur.maps||{}; Object.keys(p.maps).forEach(mid=>{ const a=cur.maps[mid]||{name:p.maps[mid].name,seconds:0,visits:0,last:0}; a.seconds=Math.max(Number(a.seconds||0),Number(p.maps[mid].seconds||0)); a.visits=Math.max(Number(a.visits||0),Number(p.maps[mid].visits||0)); a.last=Math.max(Number(a.last||0),Number(p.maps[mid].last||0)); cur.maps[mid]=a; }); } } }); save(); render(); toast("已导入 "+Object.keys(o.players).length+" 位玩家"); }catch(e){ toast("导入失败：不是有效的玩家 JSON"); } ev.target.value=""; }; rd.readAsText(f); };
+  $("btnClear").onclick=()=>{ if(!confirm("确定清空本机浏览器里保存的玩家记录？（不影响游戏端和在线通道）")) return; store={players:{},seen:{}}; sessionNew=new Set(); selected=null; save(); render(); toast("已清空本机记录"); };
 
-  loadStore();
-  render();
-  refresh();
-  timer = setInterval(refresh, 10000);
+  load(); render(); refresh(); timer=setInterval(refresh,10000);
 })();
 </script>
 
